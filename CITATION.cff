@@ -2,12 +2,10 @@ cff-version: 1.2.0
 message: "If you use or refer to this work, please cite it as below."
 type: software
 title: "Reflecting"
-abstract: "A local question-and-answer system that answers from a small vetted corpus and checks each sentence of an answer against its source before anything enters a permanent record."
+abstract: "A local question-and-answer system that answers from a small vetted corpus and checks each sentence of an answer against its source before anything enters a permanent record. The code is licensed under GPL 3.0; the corpus, decision logs and other writing under CC BY 4.0 (see LICENSE-CONTENT.md)."
 authors:
-  - name: "the Reflecting project"
-version: "1.0.0"
+  - family-names: "The Reflecting Project"
+version: "1.0.1"
 date-released: "2026-11-29"
 repository-code: "https://github.com/wordcalculator/reflecting"
-license:
-  - GPL-3.0-only
-  - CC-BY-4.0
+license: GPL-3.0-only
