@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflecting</title>
+<style>
+:root {
+  --bg: #fafaf8; --fg: #1d1d1b; --muted: #6b6b66; --card: #ffffff; --line: #dcdcd5;
+  --pass: #1f7a45; --fail: #b3261e; --none: #8a6d00; --accent: #2b4c7e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161614; --fg: #ecece6; --muted: #9b9b93; --card: #202020; --line: #3a3a36;
+    --pass: #58c283; --fail: #ff8a80; --none: #e6c15a; --accent: #8fb2e8;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 16px; }
+header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+h1 { font-size: 1.4rem; margin: 0; }
+.mode { font-size: .8rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.mode.live { color: var(--fail); border-color: var(--fail); font-weight: 600; }
+nav { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+nav button { background: none; border: 1px solid var(--line); color: var(--fg); padding: 6px 14px;
+  border-radius: 8px; cursor: pointer; font: inherit; }
+nav button.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 12px 0; }
+label { display: block; font-size: .85rem; color: var(--muted); margin: 8px 0 4px; }
+select, textarea { width: 100%; font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+textarea { min-height: 84px; resize: vertical; }
+.btn { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--bg); cursor: pointer; margin-top: 10px; margin-right: 8px; }
+.btn.secondary { background: none; color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: .9rem; border: 1px solid; }
+.badge.certifiable { color: var(--pass); border-color: var(--pass); }
+.badge.refused, .badge.insufficient_checks { color: var(--fail); border-color: var(--fail); }
+.muted { color: var(--muted); font-size: .9rem; }
+.sentence { font-size: 1.05rem; margin: 4px 0; }
+.quote { margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--line); color: var(--muted); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.chip { font-size: .78rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); }
+.chip.pass { color: var(--pass); border-color: var(--pass); }
+.chip.fail { color: var(--fail); border-color: var(--fail); }
+.chip.none { color: var(--none); border-color: var(--none); }
+.verdict-label { font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
+.verdict-label.pass { color: var(--pass); }
+.verdict-label.fail { color: var(--fail); }
+.verdict-label.unscored { color: var(--none); }
+.decisive { color: var(--fail); font-size: .9rem; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.hidden { display: none; }
+.section-title { font-weight: 600; }
+.chunk-id { font-size: .8rem; color: var(--muted); word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); font-size: .9rem; margin-top: 4px; }
+.text { white-space: pre-wrap; margin-top: 8px; }
+.include { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: .9rem; color: var(--pass); }
+.include input { width: auto; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Reflecting</h1>
+    <span id="mode" class="mode">...</span>
+  </header>
+  <nav>
+    <button id="tab-ask" class="active">Ask</button>
+    <button id="tab-explore">Explore</button>
+    <button id="tab-record">Record</button>
+  </nav>
+
+  <section id="view-ask">
+    <div class="card" id="ask-card">
+      <label for="stage">Stage</label>
+      <select id="stage"></select>
+      <label for="group">Group</label>
+      <select id="group"></select>
+      <label for="question">Question</label>
+      <textarea id="question" maxlength="500" placeholder="What do you want to know from this stage?"></textarea>
+      <button class="btn" id="ask-btn">Ask</button>
+      <div id="msg" class="muted"></div>
+    </div>
+    <div id="review"></div>
+  </section>
+
+  <section id="view-explore" class="hidden">
+    <div class="card">
+      <div class="muted">Read-only: Explore shows what the search returns. Nothing here is certified or written.</div>
+      <label for="explore-stage">Stage</label>
+      <select id="explore-stage"></select>
+      <label for="explore-group">Group</label>
+      <select id="explore-group"></select>
+      <label for="explore-question">Question</label>
+      <textarea id="explore-question" maxlength="500" placeholder="Ask the corpus a question and see which sections it returns."></textarea>
+      <button class="btn" id="explore-btn">Explore</button>
+      <div id="explore-msg" class="muted"></div>
+    </div>
+    <div id="explore-results"></div>
+  </section>
+
+  <section id="view-record" class="hidden">
+    <div class="card">
+      <div class="muted" id="record-note">Entries written by this interface, newest first.</div>
+      <div id="records"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+async function api(path, options) {
+  const r = await fetch(path, options);
+  let body = {};
+  try { body = await r.json(); } catch (e) { body = {}; }
+  return { ok: r.ok, status: r.status, body: body };
+}
+
+function setMsg(text) { $("msg").textContent = text || ""; }
+
+let timer = null;
+let draftId = null;
+
+let INFO = { stages: [], groups: [], grouped_stages: [], cleared_trust: [] };
+
+function fillSelect(id, names, firstLabel) {
+  $(id).replaceChildren();
+  if (firstLabel) {
+    const o = el("option", null, firstLabel);
+    o.value = "";
+    $(id).appendChild(o);
+  }
+  (names || []).forEach((c) => {
+    const o = el("option", null, c);
+    o.value = c;
+    $(id).appendChild(o);
+  });
+}
+
+// The group list is offered only for a stage that carries groups; otherwise it is disabled and empty.
+function syncGroup(stageId, groupId) {
+  const grouped = INFO.grouped_stages.includes($(stageId).value);
+  fillSelect(groupId, grouped ? INFO.groups : [], grouped ? "All groups" : "No groups in this stage");
+  $(groupId).disabled = !grouped;
+}
+
+function scope(stageId, groupId) {
+  return { stage: $(stageId).value, group: $(groupId).value || null };
+}
+
+function scopeText(stage, group) {
+  return stage + (group ? " / " + group : "");
+}
+
+async function init() {
+  const info = await api("/api/info");
+  INFO = info.body;
+  const mode = $("mode");
+  mode.textContent = info.body.mode === "live" ? "LIVE TANGLE" : "scratch DB (safe to test)";
+  if (info.body.mode === "live") mode.classList.add("live");
+  fillSelect("stage", info.body.stages);
+  fillSelect("explore-stage", info.body.stages);
+  syncGroup("stage", "group");
+  syncGroup("explore-stage", "explore-group");
+  $("stage").onchange = () => syncGroup("stage", "group");
+  $("explore-stage").onchange = () => syncGroup("explore-stage", "explore-group");
+}
+
+function showTab(name) {
+  ["ask", "explore", "record"].forEach((t) => {
+    $("view-" + t).classList.toggle("hidden", name !== t);
+    $("tab-" + t).classList.toggle("active", name === t);
+  });
+  if (name === "record") loadRecords();
+}
+
+async function ask() {
+  const question = $("question").value.trim();
+  if (!question) { setMsg("Type a question first."); return; }
+  $("ask-btn").disabled = true;
+  $("review").replaceChildren();
+  setMsg("Starting...");
+  const r = await api("/api/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(Object.assign({ question: question }, scope("stage", "group"))),
+  });
+  if (!r.ok) {
+    setMsg(r.body.error || "Could not start.");
+    $("ask-btn").disabled = false;
+    return;
+  }
+  draftId = r.body.draft_id;
+  timer = setInterval(poll, 2000);
+  poll();
+}
+
+async function poll() {
+  const r = await api("/api/draft/" + draftId);
+  if (!r.ok) { clearInterval(timer); setMsg(r.body.error || "Lost the draft."); $("ask-btn").disabled = false; return; }
+  const v = r.body;
+  if (v.state === "working") { setMsg("Working... " + v.elapsed + " s (this can take a minute or two)"); return; }
+  clearInterval(timer);
+  $("ask-btn").disabled = false;
+  if (v.state === "error") { setMsg("Stopped: " + v.error); return; }
+  setMsg("");
+  renderReview(v);
+}
+
+// Friendly names for checks the gate reports. The chips come from the gate's own checks_run list,
+// so a check added to the gate appears here under its own name even before it has a friendly one.
+const CHECK_LABELS = {
+  quote_in_material: "quote found",
+  quote_entails_sentence: "first judge",
+  second_judge_entails: "second judge",
+  number_containment: "numbers",
+  negation_parity: "negation",
+  key_term_containment: "key terms",
+  quote_subject_named: "subject named",
+  speaker_kept: "speaker kept",
+};
+
+const STATUS_TEXT = {
+  certifiable: "CERTIFIABLE - every check that ran passed",
+  refused: "REFUSED - no override",
+  insufficient_checks: "INSUFFICIENT CHECKS - nothing could be compared",
+};
+
+function chip(name, value, label2) {
+  let cls = "none", word = "not scored";
+  if (value === true) { cls = "pass"; word = "pass"; }
+  if (value === false) { cls = "fail"; word = "fail"; }
+  let text = (CHECK_LABELS[name] || name) + ": " + word;
+  if (name === "second_judge_entails" && label2 === "verbatim") text = "second judge: skipped (verbatim)";
+  return el("span", "chip " + cls, text);
+}
+
+function renderReview(v) {
+  const box = $("review");
+  box.replaceChildren();
+  const verdict = v.verdict;
+  if (!verdict) {
+    // A question about the corpus itself is answered by code from the catalogue (decision 43), with no verdict.
+    const card = el("div", "card");
+    card.appendChild(el("div", "text", v.text || ""));
+    card.appendChild(el("p", "muted", "Question: " + v.question + "  (" + scopeText(v.stage, v.group) + ")"));
+    card.appendChild(el("p", "muted", "Counted by code: no sentence was checked against a quote, so nothing here can be approved."));
+    box.appendChild(card);
+    return;
+  }
+
+  const head = el("div", "card");
+  head.appendChild(el("span", "badge " + verdict.status, STATUS_TEXT[verdict.status] || verdict.status));
+  const kind = v.origin === "retrieved_quote"
+    ? "Cited quotations: the sentences below are copied word for word from the source."
+    : "Paraphrased claims: each is tied to the source sentence it cites.";
+  head.appendChild(el("p", "muted", kind));
+  head.appendChild(el("p", "muted", "Question: " + v.question + "  (" + scopeText(v.stage, v.group) + ")"));
+  const approvable = v.approvable_items || [];
+  const total = (verdict.items || []).length;
+  if (approvable.length && approvable.length < total) {
+    head.appendChild(el("p", "muted", approvable.length + " of " + total + " sentences can be approved. " +
+      "Only sentences that pass every check and come from a source labelled " +
+      (v.cleared_trust || []).join(" or ") + " can be certified; tick the ones to approve."));
+  } else if (!approvable.length && verdict.status === "certifiable") {
+    head.appendChild(el("p", "decisive", "The gate passed, but no sentence comes from a cleared source. " +
+      "Only sources labelled " + (v.cleared_trust || []).join(" or ") + " can be certified against. Vet the source first."));
+  }
+  box.appendChild(head);
+  const trustByIndex = {};
+  (v.trust || []).forEach((t) => { trustByIndex[t.index] = t; });
+
+  (verdict.items || []).forEach((it) => {
+    const card = el("div", "card");
+    card.appendChild(el("div", "verdict-label " + it.verdict, it.verdict.toUpperCase()));
+    card.appendChild(el("p", "sentence", it.sentence || "(empty)"));
+    card.appendChild(el("div", "quote", "Source: " + (it.quote || "(no quote cited)")));
+    const chips = el("div", "chips");
+    (verdict.checks_run || []).forEach((k) => chips.appendChild(chip(k, it.checks[k], it.second_judge_label)));
+    const t = trustByIndex[it.index];
+    if (t) {
+      chips.appendChild(el("span", "chip " + (t.trust_ok ? "pass" : "fail"),
+        "source trust: " + (t.trust || "none") + (t.trust_ok ? " (cleared)" : " (not cleared)")));
+      chips.appendChild(el("span", "chip", "relevance " + t.relevance.toFixed(3) + " (display only)"));
+    }
+    card.appendChild(chips);
+    if (t && t.chunk_id) card.appendChild(el("div", "chunk-id", "Source section: " + t.chunk_id));
+    if (approvable.includes(it.index)) {
+      const row = el("label", "include");
+      const pick = el("input");
+      pick.type = "checkbox";
+      pick.checked = true;
+      pick.className = "pick";
+      pick.dataset.index = it.index;
+      row.appendChild(pick);
+      row.appendChild(el("span", null, "Approve this sentence"));
+      card.appendChild(row);
+    } else {
+      card.appendChild(el("div", "muted", it.verdict !== "pass"
+        ? "Cannot be approved: the gate refused this sentence."
+        : "Cannot be approved: its source is not cleared."));
+    }
+    if (it.decisive && it.decisive.length) card.appendChild(el("div", "decisive", "Decisive: " + it.decisive.join(", ")));
+    if (it.added_words && it.added_words.length) card.appendChild(el("div", "muted", "Words not in the source: " + it.added_words.join(", ")));
+    box.appendChild(card);
+  });
+
+  const meta = el("div", "card");
+  meta.appendChild(el("div", null, "Checks run: " + (verdict.checks_run || []).join(", ")));
+  meta.appendChild(el("div", "muted", "Checks NOT run: " + (verdict.checks_not_run || []).join(", ")));
+  meta.appendChild(el("div", "muted", "Fabrication events: " + (verdict.fabrication_events || []).length));
+  meta.appendChild(el("div", "muted", "Risk flag: " + (verdict.risk_flag === null ? "not run" : JSON.stringify(verdict.risk_flag))));
+  if (v.gist) {
+    // Decision 35: the gist, for anyone curious, kept apart from the answer and marked as commentary.
+    const g = el("details");
+    g.appendChild(el("summary", null, v.gist_heading || "The gist: commentary from the record, not evidence"));
+    (v.gist.sentences || []).forEach((s) => g.appendChild(el("div", "muted", s)));
+    g.appendChild(el("div", "chunk-id", "Rests on " + (v.gist.turns || []).length + " earlier turns and " +
+      (v.gist.nodes || []).length + " record entries."));
+    meta.appendChild(g);
+  }
+  meta.appendChild(el("p", "muted", "Passing these checks means each sentence is supported by the source it cites, within the checks listed. It does not establish that the text is true."));
+
+  const actions = el("div");
+  if (approvable.length) {
+    const approve = el("button", "btn", "Approve ticked sentences");
+    approve.onclick = () => {
+      const items = Array.from(box.querySelectorAll("input.pick:checked")).map((b) => Number(b.dataset.index));
+      if (!items.length) { setMsg("Tick at least one sentence to approve."); return; }
+      decide("approve", actions, items);
+    };
+    actions.appendChild(approve);
+  } else {
+    actions.appendChild(el("div", "muted", "No sentence in this draft can be approved."));
+  }
+  const reject = el("button", "btn secondary", "Reject");
+  reject.onclick = () => decide("reject", actions);
+  actions.appendChild(reject);
+  meta.appendChild(actions);
+  box.appendChild(meta);
+}
+
+async function decide(decision, actions, items) {
+  actions.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+  document.querySelectorAll("input.pick").forEach((b) => { b.disabled = true; });
+  const body = { decision: decision };
+  if (decision === "approve" && items) body.items = items;
+  const r = await api("/api/draft/" + draftId + "/decide", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  actions.replaceChildren();
+  if (!r.ok) { actions.appendChild(el("div", "decisive", r.body.error || "The request failed.")); return; }
+  if (r.body.status === "certified") actions.appendChild(el("div", null, "Approved and recorded" +
+    (items ? " (" + items.length + " sentence" + (items.length === 1 ? "" : "s") + ")" : "") + ": " + r.body.node_id));
+  else if (r.body.status === "rejected") actions.appendChild(el("div", "muted", "Rejected. Nothing was written."));
+  else actions.appendChild(el("div", "decisive", "Result: " + r.body.status));
+}
+
+async function explore() {
+  const question = $("explore-question").value.trim();
+  if (!question) { $("explore-msg").textContent = "Type a question first."; return; }
+  $("explore-btn").disabled = true;
+  $("explore-results").replaceChildren();
+  $("explore-msg").textContent = "Searching...";
+  const r = await api("/api/explore", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(Object.assign({ question: question }, scope("explore-stage", "explore-group"))),
+  });
+  $("explore-btn").disabled = false;
+  if (!r.ok) { $("explore-msg").textContent = r.body.error || "The search failed."; return; }
+  $("explore-msg").textContent = "";
+  renderExplore(r.body);
+}
+
+function renderExplore(v) {
+  const box = $("explore-results");
+  box.replaceChildren();
+  const head = el("div", "card");
+  head.appendChild(el("div", null, v.sections.length + " sections returned from " + scopeText(v.stage, v.group)));
+  if (v.note) head.appendChild(el("div", "decisive", v.note));
+  head.appendChild(el("div", "muted", "By meaning: " + v.by_meaning + " | keyword only, kept: " + v.keyword_only_kept +
+    " | keyword only, not shown: " + v.keyword_only_dropped));
+  head.appendChild(el("div", "muted", "Keyword terms: " + ((v.terms || []).join(", ") || "none")));
+  box.appendChild(head);
+
+  v.sections.forEach((s) => {
+    const card = el("div", "card");
+    card.appendChild(el("div", "section-title", (s.title || "(untitled)") + " — " + (s.section || "")));
+    card.appendChild(el("div", "chunk-id", s.chunk_id || ""));
+    const chips = el("div", "chips");
+    chips.appendChild(el("span", "chip " + (s.score === null ? "none" : "pass"),
+      s.score === null ? "keyword only" : "meaning " + s.score.toFixed(3)));
+    (s.found_by || []).filter((f) => f !== "meaning").forEach((f) => chips.appendChild(el("span", "chip", f)));
+    const cleared = (INFO.cleared_trust || []).includes(s.trust);
+    chips.appendChild(el("span", "chip " + (cleared ? "pass" : "none"), "trust: " + (s.trust || "none")));
+    if (s.status) chips.appendChild(el("span", "chip", "status: " + s.status));
+    if (s.document_type) chips.appendChild(el("span", "chip", s.document_type));
+    if (s.group) chips.appendChild(el("span", "chip", "group: " + s.group));
+    card.appendChild(chips);
+    const details = el("details");
+    details.appendChild(el("summary", null, "Show text"));
+    details.appendChild(el("div", "text", s.text || ""));
+    card.appendChild(details);
+    box.appendChild(card);
+  });
+}
+
+async function loadRecords() {
+  const r = await api("/api/records");
+  const holder = $("records");
+  holder.replaceChildren();
+  const rows = (r.body.records || []);
+  if (!rows.length) { holder.appendChild(el("p", "muted", "Nothing recorded yet.")); return; }
+  const table = el("table");
+  const head = el("tr");
+  ["Time", "Action", "Topic", "Entry", "Hash check"].forEach((h) => head.appendChild(el("th", null, h)));
+  table.appendChild(head);
+  rows.forEach((x) => {
+    const tr = el("tr");
+    tr.appendChild(el("td", null, x.created_at || ""));
+    tr.appendChild(el("td", null, x.action));
+    tr.appendChild(el("td", null, (x.session_id || "").replace(/^(certification|attestation)_/, "")));
+    tr.appendChild(el("td", null, x.snippet || ""));
+    tr.appendChild(el("td", x.verified ? "verdict-label pass" : "verdict-label fail", x.verified ? "intact" : "MISMATCH"));
+    table.appendChild(tr);
+  });
+  holder.appendChild(table);
+}
+
+$("ask-btn").onclick = ask;
+$("explore-btn").onclick = explore;
+$("tab-ask").onclick = () => showTab("ask");
+$("tab-explore").onclick = () => showTab("explore");
+$("tab-record").onclick = () => showTab("record");
+init();
+</script>
+</body>
+</html>

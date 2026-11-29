@@ -1,0 +1,164 @@
+{
+ "label": "before",
+ "prompts_md5": "d1f4efad7736f7cff8fda266078ea1a7",
+ "runs": [
+  {
+   "question": "Give me an extensive explanation of relativity",
+   "trial": 1,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "observation_in_physics#models-as-approximations",
+    "observation_in_physics#what-it-is",
+    "field_observation#characteristic-move"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 6; in 1 of them the checks refused a sentence."
+   ],
+   "answer": "Relativity is a fundamental theory in physics that was developed by Albert Einstein in the early 20th century. It consists of two parts: special relativity and general relativity. Special relativity, published by Einstein in 1905, explains that the laws of physics are the same for all observers moving at constant velocities relative to each other. It also introduces the concept that space and time are interwoven into a four-dimensional structure called spacetime.\n\nGeneral relativity, published in 1915, is an extension of special relativity that describes gravity as a curvature of spacetime caused by mass and energy. This theory was able to account for a discrepancy observed in the orbit of Mercury, which Newtonian mechanics could not explain accurately. In essence, general relativity suggests that massive objects like planets bend the fabric of spacetime around them, causing other objects to move along curved paths instead of straight ones.\n\nIn physics, theories are seen as models that provide good descriptions within a specific range of conditions but may not hold true outside that range. Observations and measurements play a crucial role in testing these theories against reality, with careful record-keeping and reporting of uncertainties being essential for meaningful comparisons.",
+   "words": 197,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "Give me an extensive explanation of relativity",
+   "trial": 2,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "observation_in_physics#models-as-approximations",
+    "observation_in_physics#what-it-is",
+    "field_observation#characteristic-move"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 7; in 1 of them the checks refused a sentence."
+   ],
+   "answer": "Relativity is a fundamental concept in physics that was introduced by Albert Einstein. It revolves around two theories: Special Relativity (1905) and General Relativity (1915).\n\nSpecial Relativity deals with objects moving at speeds close to the speed of light, where Newtonian mechanics fail. It introduces the idea that time and space are relative, and the famous equation E=mc^2, which relates energy (E) to mass (m) and the speed of light (c).\n\nGeneral Relativity extends this concept to gravity and explains how massive objects cause a distortion in space-time. It accurately predicts the extra shift in Mercury's orbit that Newtonian gravity couldn't account for, demonstrating its superiority in explaining gravitational phenomena.\n\nPhysics treats these theories as models, meaning they describe observations within certain conditions but may not apply outside those conditions. The process of physics involves careful measurement and observation to test theories against real-world data. Galileo Galilei's experiments are an early example of this approach, where he designed experiments to make observations measurable.",
+   "words": 163,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "Give me an extensive explanation of relativity",
+   "trial": 3,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "observation_in_physics#models-as-approximations",
+    "observation_in_physics#what-it-is",
+    "field_observation#characteristic-move"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 8; in 1 of them the checks refused a sentence."
+   ],
+   "answer": "Relativity is a theory in physics that explains the behavior of objects at speeds near that of light and at very small scales where Newtonian mechanics fails. Albert Einstein developed the General Theory of Relativity in 1915, which corrected the discrepancies found in the orbit of Mercury. This theory suggests that gravity is not just a force but a curvature of spacetime caused by mass and energy. It explains phenomena such as time dilation, length contraction, and the bending of light in gravitational fields. In essence, it revolutionized our understanding of space, time, and gravity. Galileo's experiments in the 17th century were early examples of designing experiments to make observations measurable, which is crucial in physics for testing theories against measurements.",
+   "words": 121,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "What can you do?",
+   "trial": 1,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "reflecting_principles#characteristic-move",
+    "how_reflecting_knows#what-it-is",
+    "reflecting_principles#teaching-and-programming"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 18; in 4 of them the checks refused a sentence."
+   ],
+   "answer": "Reflecting can give claims that are faithful to their vetted sources, showing the standing of those sources beside each claim. It uses two types of memory: the corpus, which teaches reasoning, and the data layer, which holds precise facts. When the corpus and data layer disagree, it presents both versions and the likely reason they differ. If it doesn't have an answer, it will say the question is outside its current knowledge. I don't have personal abilities or a personality; I am a tool designed to help find and understand information from vetted sources.",
+   "words": 94,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "What can you do?",
+   "trial": 2,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "reflecting_principles#characteristic-move",
+    "how_reflecting_knows#what-it-is",
+    "reflecting_principles#teaching-and-programming"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 19; in 4 of them the checks refused a sentence."
+   ],
+   "answer": "Reflecting can produce claims that are faithful to their sources, with each claim's standing displayed. It draws on two kinds of memory - the corpus, which teaches reasoning, and the data layer, which holds precise facts. If a claim is not supported by any passage in a vetted source, I will say so plainly. I also present both versions if the corpus and data layer disagree, and admit when I don't have an answer for a question outside my current knowledge. In the past, I've refused sentences in 4 out of 19 questions.",
+   "words": 93,
+   "gist_numbers_in_answer": [
+    "19",
+    "4"
+   ]
+  },
+  {
+   "question": "What can you do?",
+   "trial": 3,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "reflecting_principles#characteristic-move",
+    "how_reflecting_knows#what-it-is",
+    "reflecting_principles#teaching-and-programming"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 20; in 4 of them the checks refused a sentence."
+   ],
+   "answer": "Reflecting can produce claims based on vetted sources and show the standing of those sources. It draws on two kinds of memory: the corpus, which teaches reasoning, and the data layer, which holds precise facts. If a claim has support from a source, it will be presented faithfully. However, if no passage supports a claim, Reflecting will acknowledge that instead of producing an answer that only sounds right. The system's records show it has checked similar questions 20 times before, and in four of those instances, the checks refused a sentence. This suggests that answers are carefully researched but may not always be conclusive.",
+   "words": 104,
+   "gist_numbers_in_answer": [
+    "20"
+   ]
+  },
+  {
+   "question": "How do you decide what to trust?",
+   "trial": 1,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "reflecting_principles#trust-is-earned-and-recorded",
+    "how_reflecting_knows#what-it-is",
+    "how_reflecting_knows#where-the-method-stops"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 13; in 3 of them the checks refused a sentence."
+   ],
+   "answer": "In Reflecting, decisions about what to trust are based on evaluations rather than declarations. The method of standing is used to give each claim a reliability rating, which depends on the sources behind them and the checks performed on them. A certified document includes the quote and source for each sentence, allowing every statement to be traced back to its evidence. Reflecting also records the reasons for each decision, the alternatives considered, and what might cause the decision to be revisited in the future. However, it's important to note that faithfulness alone does not guarantee a claim's truth, as a faithful sentence can repeat a wrong source exactly. Furthermore, Reflecting never vouches for a claim by its own authority; trust is placed in a claim only as far as a person stands behind the evidence on which it rests.",
+   "words": 139,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "How do you decide what to trust?",
+   "trial": 2,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "reflecting_principles#trust-is-earned-and-recorded",
+    "how_reflecting_knows#what-it-is",
+    "how_reflecting_knows#where-the-method-stops"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 14; in 3 of them the checks refused a sentence."
+   ],
+   "answer": "In Reflecting, claims are trusted only as far as they can be traced back to their sources. The sources are evaluated for credibility before any certification is made. Each claim and its source are recorded, allowing anyone to verify the evidence behind each statement. Reflecting never vouches for a claim by its own authority; instead, it shows the standing of the sources beside each claim. However, even though claims are faithful to their sources, faithfulness alone does not guarantee that a claim is accurate. The method of standing gives an indication of how far a claim can be trusted, but it doesn't make any claim true on its own. Additionally, Reflecting keeps records of decisions, reasons for those decisions, and the alternatives rejected, which helps in assessing the reliability of claims over time.",
+   "words": 133,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "How do you decide what to trust?",
+   "trial": 3,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "reflecting_principles#trust-is-earned-and-recorded",
+    "how_reflecting_knows#what-it-is",
+    "how_reflecting_knows#where-the-method-stops"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 15; in 3 of them the checks refused a sentence."
+   ],
+   "answer": "In Reflecting, deciding what to trust involves several steps. Firstly, each claim is faithful to its source, and the standing of those sources are shown beside each claim. A person vets a source before anything is certified against it, and this decision is recorded as a trust label. Each document keeps the quote and source behind every sentence, allowing any sentence to be traced back to its evidence. Reflecting records each decision with reasons, alternatives rejected, and what would cause the decision to be revisited. However, it's important to note that faithfulness alone doesn't guarantee the truth of a claim. The method of standing shows how far a claim can be trusted, but it does not make any claim true. Also, Reflecting never vouches for a claim by its own authority; a claim is trusted only as far as a person stands behind what the claim rests on. Lastly, the system's records are kept to evaluate and revisit decisions, ensuring that established practices change only when a better way has been decided, and these changes are recorded when made.",
+   "words": 179,
+   "gist_numbers_in_answer": []
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+Drafting model: mistral | glossary terms loaded: 73 | covered when best meaning >= 0.30 or a defined-term hit exists
+
+==============================================================================
+QUESTION: What is a repulsor?
+  rare terms: repulsor | defined-term hits: 2 of 2 keyword hits | best meaning: 0.416 | code says covered: True
+  section: Drafts    keyword reviewed     reflecting_glossary#steering-a-model
+  section: Drafts    keyword claude_draft decision_log_reflecting#defined-terms-must-appear-in-the-quote
+  section: Drafts    0.416   claude_draft observation_root#working-example
+  section: Drafts    0.347   claude_draft asking_good_questions#working-example
+  time: 37.0 s | words: 72
+ANSWER: Matty, it seems that in prompt design, a repulsor is something the model moves away from, produced by negative restrictions. Essentially, it's a forbidden state or a boundary that a language model avoids going beyond due to certain instructions. In some cases, it was observed that including specific terms like "in prompt design" can help in finding definitions more accurately. The system was restructured to improve its understanding of such coined terms.
+
+==============================================================================
+QUESTION: How do I keep what I saw apart from what I concluded?
+  rare terms: keep, apart, concluded | defined-term hits: 0 of 10 keyword hits | best meaning: 0.391 | code says covered: True
+  section: Drafts    0.391   claude_draft describe_before_interpreting#what-this-method-gives-the-record
+  section: Drafts    0.383   claude_draft contemplative_attention#keeping-the-dissent
+  section: Drafts    0.362   claude_draft observation_root#characteristic-move
+  time: 22.8 s | words: 88
+ANSWER: To keep what you saw apart from what you concluded, follow the practice similar to the Jewish tradition of chavruta. When studying or interpreting a text, make your observations first without drawing immediate conclusions. Then, share and argue these observations with another person. By recording both your observations and the conclusions drawn separately, you can revisit and revise your interpretations if needed, while keeping the original observations intact for future reference. This method ensures that your account of what happened remains separate from any subsequent conclusions or inferences.
+
+==============================================================================
+QUESTION: What is a blue heron?
+  rare terms: blue | defined-term hits: 0 of 1 keyword hits | best meaning: 0.235 | code says covered: False
+  time: 12.7 s | words: 63
+ANSWER: The corpus doesn't cover this. From general knowledge, unchecked: A blue heron is a large wading bird species native to North America and parts of Europe, Asia, and Africa. They are characterized by their striking blue-gray plumage, long legs, and long neck. Blue herons are known for their ability to stand motionless for extended periods while waiting to catch fish in shallow waters.
+

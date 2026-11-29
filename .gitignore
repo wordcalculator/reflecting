@@ -1,0 +1,30 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Live and scratch databases (back these up separately)
+*.db
+*.db-journal
+*.sqlite*
+
+# Old manual backup folder (kept on disk, not tracked)
+BAK/
+
+# Local environment and secrets
+.env
+*.key
+*.pem
+
+# Editor leftovers
+*~
+*.swp
+_scratch*
+qdrant_storage/
+qdrant_snapshots/*.snapshot
+
+# Dated backups kept by the patch scripts
+*.bak
+*.bak_*
+
+# The Talk server's running output
+interface/talk_server.log

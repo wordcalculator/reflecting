@@ -1,0 +1,30 @@
+Sections per stage: Drafts 328, Reference 22
+
+RETRIEVAL: rank of the expected document, Drafts alone and every stage merged by score (top 3 counts)
+R01  alone 2  merged 2  | Reference in top 3: 0 | best Reference 0.298
+R02  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.249
+R03  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.189
+R04  alone 2  merged 2  | Reference in top 3: 0 | best Reference 0.350
+R05  alone 2  merged 2  | Reference in top 3: 0 | best Reference 0.287
+R06  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.174
+R07  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.174
+R08  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.187
+R09  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.162
+R10  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.237
+R11  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.149
+R12  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.195
+R13  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.196
+R14  alone 1  merged 2  | Reference in top 3: 2 | best Reference 0.443
+R15  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.263
+R16  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.319
+R17  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.428
+R18  alone 2  merged 2  | Reference in top 3: 0 | best Reference 0.215
+R19  alone 1  merged 1  | Reference in top 3: 0 | best Reference 0.278
+
+GAP: best meaning score per stage for questions the corpus should not answer
+G01  Drafts 0.149 | Reference 0.081 | Who won the 1998 football World Cup?
+G02  Drafts 0.148 | Reference 0.041 | How long should sourdough dough rise before baking?
+G03  Drafts 0.147 | Reference 0.088 | What is the current population of Lagos?
+G04  Drafts 0.170 | Reference 0.100 | How do I file a quarterly sales tax return?
+
+SUMMARY: Drafts alone 19 of 19 | every stage merged 19 of 19 | Reference sections in the top 3: 2 of 57 places

@@ -1,0 +1,85 @@
+Contamination check: 27 test questions (29 with known items) against 326 sections (Drafts 304, Reference 22), 33 of them Working Examples
+
+SCORED 1: a test question found word for word (punctuation and capitals ignored)
+  0 found
+
+SCORED 2: a project name in a Working Example (Reflecting, Reflector, Claude, Matty, tangle, 2026)
+  FOUND 'Claude' in self_observation#working-example
+  FOUND 'Matty' in self_observation#working-example
+  FOUND '2026' in self_observation#working-example
+  FOUND 'Reflecting' in dialogue_and_debate#working-example
+  FOUND 'Matty' in dialogue_and_debate#working-example
+  FOUND 'Reflecting' in scientific_method#working-example
+  FOUND '2026' in scientific_method#working-example
+  FOUND 'Reflecting' in social_prediction#working-example
+  FOUND 'Matty' in social_prediction#working-example
+  FOUND '2026' in social_prediction#working-example
+  FOUND 'Reflecting' in heuristics_and_their_failures#working-example
+  FOUND '2026' in heuristics_and_their_failures#working-example
+  FOUND 'Reflecting' in how_a_model_observes#working-example
+  FOUND '2026' in how_a_model_observes#working-example
+  FOUND 'Reflecting' in learning_from_failure#working-example
+  FOUND '2026' in vetting_and_review#working-example
+  FOUND 'Reflector' in sources_and_testimony#working-example
+  FOUND 'Claude' in sources_and_testimony#working-example
+  FOUND '2026' in sources_and_testimony#working-example
+  FOUND 'Claude' in calibration_and_uncertainty#working-example
+  FOUND 'Matty' in calibration_and_uncertainty#working-example
+  FOUND '2026' in calibration_and_uncertainty#working-example
+  22 found
+
+REPORTED 3: corpus sentences closest in meaning to a test question (closest 10; no cutoff yet)
+  0.760 R16  how_a_model_observes#what-it-is | A language model has no senses: it observes only the text placed in front of it, and it re
+  0.727 R02  reflecting_glossary#reliability-and-the-gate | Refusal — A refusal is the gate's decision not to certify a sentence; in Reflecting a refu
+  0.725 R17  corpus_document_standard#core-vocabulary | Front matter — Front matter is the block of labelled fields at the top of a corpus documen
+  0.704 T04  reflecting_principles#what-it-is | The Reflecting charter weighs a false acceptance as fifty times more costly than a false r
+  0.704 K02  reflecting_principles#what-it-is | The Reflecting charter weighs a false acceptance as fifty times more costly than a false r
+  0.699 R12  observation_in_chemistry#core-vocabulary | Blank — In analytical chemistry, a blank is a sample with no analyte, measured to show the
+  0.698 T03  reflecting_principles#what-it-is | In Reflecting, silence or a missing result never counts as a pass.
+  0.694 R06  kinds_of_inference#abduction | Several explanations can fit the same observation, so abduction compares rivals by how muc
+  0.659 T02  reflecting_glossary#steering-a-model | Repulsor — In prompt design, a repulsor is a forbidden state the model moves away from, pr
+  0.659 T01  reflecting_glossary#steering-a-model | Repulsor — In prompt design, a repulsor is a forbidden state the model moves away from, pr
+
+REPORTED 4: coined glossary terms in a Working Example (a person judges whether each belongs to the document's subject)
+  self_observation#working-example: Witness
+  dialogue_and_debate#working-example: Negation parity
+  heuristics_and_their_failures#working-example: Witness
+  vetting_and_review#working-example: Witness
+  reflecting_principles#working-example: Approval card
+  reflecting_principles#working-example: Author mode
+  reflecting_principles#working-example: Witness
+  council_deliberative_reasoning#working-example: Skeptic
+  council_deliberative_reasoning#working-example: Advocate
+  council_deliberative_reasoning#working-example: Technician
+  council_deliberative_reasoning#working-example: Synthesizer
+  11 found, from 53 coined terms (10 of them matched with capitals) of 73 in the glossary
+
+REPORTED 5: Working Examples whose first sentence does not say 'illustrative' (a person judges whether each really happened)
+  statistical_observation#working-example | In 1973 the graduate admissions figures of the University of California, Berkele
+  traditional_observation_systems#working-example | In the 1960s and 1970s, the Chinese scientist Tu Youyou searched old Chinese med
+  self_observation#working-example | On October 26, 2026, Claude was helping Matty prepare three council documents as
+  dialogue_and_debate#working-example | Matty described Reflecting's gate as a debate: the sentence is the claim, the qu
+  scientific_method#working-example | On October 26, 2026, Reflecting's relevance checks had been measured on ten ques
+  social_prediction#working-example | On October 12, 2026, Matty approved the Reflecting charter, which deliberately s
+  describe_before_interpreting#working-example | A teacher asks a child to build the number thirty-one with base-ten blocks, and 
+  heuristics_and_their_failures#working-example | On October 26, 2026, Reflecting's maker core was tested on a true sentence and a
+  attention_as_care#working-example | Iris Murdoch gives the example of a mother-in-law, M, who feels hostile toward h
+  field_observation#working-example | Between 1904 and 1940, Joseph Grinnell and his colleagues surveyed small mammals
+  how_a_model_observes#working-example | On October 7, 2026, Reflecting tested how a small entailment model judges whethe
+  socratic_questioning#working-example | A person says: "This corpus document is reliable because it was written carefull
+  observation_in_physics#working-example | In 2011 the OPERA experiment reported that neutrinos sent from CERN to a laborat
+  observation_in_mathematics#working-example | A student joins points on a circle and counts the regions: 1, 2, 4, 8, 16.
+
+The 
+  learning_from_failure#working-example | During Phase 3 of Reflecting, the function that generates claims one at a time h
+  vetting_and_review#working-example | On October 26, 2026, the corpus maker's self-test produced approval cards for se
+  sources_and_testimony#working-example | On October 27, 2026, Claude read the old Reflector decision log alongside the pr
+  calibration_and_uncertainty#working-example | On October 26, 2026, Claude predicted the line count of each new file before Mat
+  reflecting_principles#working-example | A person in author mode writes: "The Witness stores all corpus content on Anthro
+  kinds_of_inference#working-example | A homeowner observes a damp patch on a ceiling directly below a bathroom.
+
+Abduc
+  council_deliberative_reasoning#working-example | A design brief has been approved for a legal research tool. Before building, run
+  21 of 33
+
+SUMMARY: scored word for word 0, project names 22 | reported closest 0.760, glossary terms 11, unlabelled 21 of 33

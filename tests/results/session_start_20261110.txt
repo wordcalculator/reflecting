@@ -1,0 +1,397 @@
+===== service/_test_service.py
+PASS S01 the live record is refused in scratch mode
+PASS S02 the record path follows the service
+PASS S03 empty question refused
+PASS S04 question over 500 characters refused
+PASS S05 unknown stage refused
+PASS S06 group on Reference refused
+PASS S07 web refused while switched off
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 7217.14it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 7138.71it/s]
+PASS S08 faithful sentence is certifiable
+PASS S09 every sentence approvable
+PASS S10 approve writes one record
+PASS S11 the new record's hash checks out
+PASS S12 a decided answer cannot be approved again
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 5969.44it/s]
+PASS S13 planted number refused by the gate
+PASS S14 approval of a refused sentence refused
+PASS S15 nothing written, answer still waiting
+PASS S16 uncleared source: nothing approvable
+PASS S17 approval refused for the uncleared source
+PASS S18 reject leaves nothing written
+PASS S19 mixed: only the reviewed sentence approvable
+PASS S20 mixed: the draft-source sentence refused
+PASS S21 mixed: an unknown sentence number refused
+PASS S22 mixed: approving the reviewed sentence writes one record
+PASS S23 a second question while one is working is busy
+PASS S24 the slot frees once the work ends
+PASS S25 records read back, all intact
+PASS S26 unknown record refused
+PASS S28 the service applies the drafting model from settings
+PASS S29 a change in settings changes the drafting model
+PASS S30 no stage: Drafts and Reference searched, never History, each section says its stage
+PASS S31 meaning results merged by score, best first
+PASS S32 meaning results capped at the same number as one stage
+PASS S33 a section in both stages is kept for each, not overwritten
+PASS S34 each stage's keywords kept once each
+PASS S35 a topic searches Drafts alone
+PASS S36 ask with no stage searches every stage and is checked as usual
+PASS S59 History, when chosen, is searched alone and each section says so
+PASS S60 every stage at once is Drafts and Reference; History is a stage of its own
+PASS S61 a topic on History is refused, because topics belong to Drafts
+PASS S37 careful runs the checks
+PASS S38 careful: nothing approvable, even when the gate passed and the source is cleared
+PASS S39 approving a careful answer is refused, and nothing is written
+PASS S40 a careful answer can still be set aside
+PASS S41 an unknown care level is refused
+PASS S42 the live conversation log is refused in scratch mode
+PASS S43 a finished answer writes one turn and says which
+PASS S44 the turn keeps the question, care, sources and outcome
+PASS S45 a second question joins the same conversation
+PASS S46 an unknown conversation is refused before the working slot is taken
+PASS S47 reading an unknown conversation is refused
+PASS S48 approval writes the record, not the log; the log already holds the answer
+PASS S49 the conversation log is intact
+PASS S50 the record and the log are separate files
+PASS S51 talk is accepted: a plain answer, no checks
+PASS S52 a defined-term hit counts as covered even when the meaning score is low, which is left out
+PASS S53 an ordinary-word hit is never given to Talk
+PASS S54 a strong meaning result alone counts as covered
+PASS S55 not covered: no corpus material, and code opens the answer itself
+PASS S56 a talk answer can never be approved, and nothing is written
+PASS S57 a talk turn is logged with its care, coverage and answer
+PASS S58 a model failure becomes the answer's error, and the working slot is freed
+PASS S62 the dial: high from FAMILIAR_SCORE, middle from Talk's line or a defined-term hit, low otherwise
+PASS S63 a best score of 0.2996, like R10, is covered and middle; at 0.21 it is neither
+PASS S64 explore and the careful and record levels report the dial too, and the log keeps it
+PASS S65 standing: vouched only by a vouch in the chain, never by a label alone; working ground for a baseline draft in Drafts; drafted in History or Reference
+PASS S66 the dial: none, working ground, then low, middle and high by the share of vouched sections, in thirds
+PASS S67 Talk answers read the sections they were given
+PASS S68 the lights: outside the corpus and nothing vetted only when true; a refused sentence lights check failed
+PASS S69 explore and the careful level carry the dial and lights, and the log keeps the dial
+PASS S70 an off-corpus question reads none, with both lights lit, even when weak reviewed sections were shown
+PASS S71 a question resting on baseline drafts reads working ground; the ordinary-word hit is not counted
+PASS S72 a vouch needs a reason, a known section and a check-again-by date after today
+PASS S73 a vouch is a node in the chain with the voucher's name, the rules version and the check-again-by date
+PASS S74 once vouched, a sentence from that section can be approved
+PASS S75 a withdrawn vouch no longer counts; withdrawing it again is refused
+PASS S76 a vouch past its check-again-by date lapses and is listed as due
+PASS S77 working ground is approvable in the scratch record only
+PASS S78 an approval records the voucher's name and the standing of each source it rests on
+PASS S27 live record md5 unchanged
+
+78 of 78 assertions passed
+===== service/_test_convlog.py
+PASS C01 a new log is empty and intact
+PASS C02 the first turn starts a conversation and follows the starting point
+PASS C03 each turn carries the hash of the turn before it
+PASS C04 history lists each conversation, most recently used first, with its first question and count
+PASS C05 a conversation reads back in order, every field intact
+PASS C06 an unknown conversation reads as none
+PASS C07 a gist is kept only as commentary, never under its own name
+PASS C08 a correction is a new turn; the turn it corrects is unchanged
+PASS C09 a correction must point to a real earlier turn
+PASS C10 corrections are not counted as questions
+PASS C11 the log is intact after five turns; the refused correction wrote nothing
+PASS C12 the database refuses to change a turn
+PASS C13 the database refuses to remove a turn
+PASS C14 a changed time is found, not only changed text
+PASS C15 a changed care level is found
+PASS C16 a removed turn is found, and where
+PASS C17 a turn moved to another conversation is found
+PASS C18 verifying and reading write nothing
+PASS C19 two windows on one log keep one unbroken chain
+
+19 of 19 assertions passed
+===== tangle/_test_tangle.py
+PASS T01 a record that does not exist yet reads as empty and intact
+PASS T02 the first node follows the starting point; each node carries the hash of the one before
+PASS T03 a parent must already be in the record
+PASS T04 an imported node keeps its own id, and an id is never used twice
+PASS T05 writing a node changes no other node; references are counted when read
+PASS T06 the database refuses to change a node
+PASS T07 the database refuses to remove a node
+PASS T08 a supersession is a new node; both entries stay, and the lineage is read from the chain
+PASS T09 a node is superseded once; a loop and an unknown node are refused
+PASS T10 every change of state needs a reason
+PASS T11 a labelled node stays visible and unchanged, carrying its label
+PASS T12 purge means hide: gone from default reads, kept in the chain with who, when and why
+PASS T13 reads by domain and action replace the old direct SQL
+PASS T14 the record is intact after every kind of node
+PASS T15 a changed author is found, not only changed text
+PASS T16 a changed time is found
+PASS T17 a changed parent is found
+PASS T18 a removed node is found, and where
+PASS T19 a changed node given a forged hash is still found
+PASS T20 verify_node finds a changed node in the copy without writing to it
+PASS T21 checking and reading write nothing
+PASS T22 the first tangle's content hash is still available for checking imports
+
+22 of 22 assertions passed
+===== interface/_test_ui.py
+PASS U1a empty question -> 400
+PASS U1b unknown stage -> 400
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 17677.55it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 16147.01it/s]
+PASS U2 good draft from a reviewed source is certifiable and approvable
+PASS U3 the gate reports all six checks, including key terms, and every item carries exactly those checks
+PASS U4 each item carries its source's trust and a relevance number
+PASS U5 reject -> 200 and nothing written
+PASS U6 deciding the same draft again -> 409
+PASS U7 approve -> certified and exactly one new row
+PASS U8 approving twice -> 409 and no second row
+PASS U9 gate passes but the source is not cleared -> certifiable, not approvable
+PASS U10 forged approve with an uncleared source -> 409 and nothing written
+PASS U11 the uncleared draft can still be rejected
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 18743.90it/s]
+PASS U12 planted-number draft is refused and cannot be approved
+PASS U13 forged approve on a refused draft -> 409 and nothing written
+PASS U14 a refused draft can still be rejected
+PASS U15 an Ask with a group keeps the group
+PASS U16 a group on the Reference stage -> 400
+PASS U17 a second question while one is running -> 429
+PASS U18 unknown draft -> 404
+PASS U19 records list the one certified entry and it verifies
+PASS U22 a mixed draft: both pass the gate, only the reviewed one is approvable
+PASS U23 approving the uncleared sentence -> 409 and nothing written
+PASS U24 approving both, one uncleared -> 409 and nothing written
+PASS U25 an empty or malformed selection -> 400
+PASS U26 an unknown sentence number -> 400
+PASS U27 approving only the cleared sentence certifies just that sentence, one new row
+PASS U28 the record keeps the selection: sentence 0 approved, sentence 1 left out
+PASS U29 the draft cannot be approved again
+PASS U30 selecting a sentence the gate refused -> 409 and nothing written
+PASS U31 records now hold two certified entries, both intact
+PASS U20 index page is served
+PASS U21 live reflecting.db md5 unchanged
+
+32 of 32 assertions passed
+===== interface/_test_explore.py
+PASS E1 info lists the stages Drafts and Reference, the four groups, and no old collection
+PASS E2 Ask refuses an old collection name -> 400
+PASS E3 empty question -> 400
+PASS E4 unknown stage -> 400
+PASS E5 all meaning results kept, keyword-only capped at 10 by most terms matched
+PASS E6 Explore still answers while an Ask is running
+PASS E7 an empty scope is reported on screen, not widened
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 18209.97it/s]
+PASS E8 Drafts: repulsor question finds the glossary first, labelled reviewed (vetted Oct 29), group Foundation
+PASS E9 Reference: sections carry pending_review trust and a document type
+PASS E10 group filter: every section is in Foundation, glossary still first
+PASS E11 group filter: every section is in Fields And Traditions and none is from the glossary
+PASS E12 the groups offered are exactly the groups stored in pilot_drafts
+PASS E13 unknown group -> 400
+PASS E14 a group on the Reference stage -> 400
+PASS E15 live reflecting.db md5 unchanged
+
+15 of 15 assertions passed
+===== base/_test_gate1.py
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 17271.42it/s]
+PASS T1 faithful item passes
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 18857.04it/s]
+PASS T2 planted number fails and is decisive
+PASS T3 invented quote fails and is decisive
+PASS T4 no items -> insufficient_checks
+PASS T5 no quote -> not certifiable, item unscored
+PASS T7 empty material -> insufficient_checks
+PASS T8a one bad item among good -> refused
+PASS T8b two faithful items -> certifiable
+PASS D5 checks_run and checks_not_run present
+T6 (exploratory) negation: label=contradiction verdict=fail
+PASS T9 added negation -> negation_parity False and refused
+
+10 of 10 assertions passed
+===== base/_test_gate2.py
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 13926.09it/s]
+PASS S1 good verdict -> certified, one node written
+PASS S1 verify_node true
+PASS S1 stored text is the verdict's sentences
+PASS S1 verdict stored on the node
+   columns: ['seq', 'node_id', 'session_id', 'parent_ids', 'member', 'action', 'content', 'payload', 'domain', 'created_at', 'prev_hash', 'hash']
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 15293.09it/s]
+PASS S2 planted number -> refused, nothing written
+PASS S3 text only -> refused (insufficient_checks), nothing written
+PASS S4 approve yes -> certified, verdict certifiable, one node
+PASS S5 approve no -> approval_denied, nothing written
+PASS S6 bad candidate -> refused without prompting
+PASS S7 report lists checks NOT run and decisive fail
+PASS S8 the live record's md5 unchanged
+
+11 of 11 assertions passed
+===== base/_test_gate3.py
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 18146.66it/s]
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 15439.25it/s]
+PASS P1 promote with certificates -> certified
+PASS P2 promote text only -> refused, nothing written
+PASS P3 promote missing file -> error
+PASS U0 old node certified
+PASS U1 supersede with certificates -> superseded
+PASS U1 old node's superseded_by points to the new node
+   verify_node(old) = True
+   verify_node(new) = True
+PASS U2 verify_node true for BOTH nodes
+   get_predecessor(new) = ['20261110_160631_Human_93cc3a06557a']
+PASS U3 get_predecessor(new) names the old node
+PASS U4 bad replacement -> supersession_denied, no node, old unlinked
+PASS U5 already superseded -> supersession_refused
+   audit_integrity(scratch) = {'verified': 5, 'tamper_detected': 0, 'chain': {'intact': True, 'nodes': 5, 'breaks_at': None, 'reason': None}}
+PASS S the live record's md5 unchanged
+
+11 of 11 assertions passed
+===== base/_test_gate4.py
+PASS N1 narrative -> advisory_only, both checks run
+PASS N2 a None score is recorded as not run, never a pass
+PASS N3 empty text -> insufficient_checks
+PASS N4 a raising check is recorded as not run with its error
+PASS N5 narrative report says advisory, shows text and checks not run
+PASS N6a attest yes -> attested_narrative, one node
+PASS N6b node action is attested_narrative, not certified_entry
+PASS N6c verify_node true for the attested node
+PASS N6d attest no -> approval_denied, nothing written
+PASS N6e empty narrative -> refused without prompting
+PASS N7 certify_content direct, narrative -> attested_narrative
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 18445.73it/s]
+PASS N9 evidence path still certifies
+PASS N10a one element present -> score None
+PASS N10b two elements, too dissimilar to compare -> score None
+PASS N10c compared and contradictory -> score 0.0
+PASS N10d compared and consistent -> score 1.0
+PASS S the live record's md5 unchanged
+
+17 of 17 assertions passed
+===== base/_test_gate5.py
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 19947.01it/s]
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 16039.87it/s]
+   robotics checks: {'quote_in_material': True, 'quote_entails_sentence': True, 'second_judge_entails': False, 'number_containment': True, 'negation_parity': True, 'key_term_containment': True} | second label: neutral
+PASS J1 fabricated robotics claim -> refused; first judge accepted, second judge refused
+PASS J2 CORS paraphrase without->otherwise -> negation_parity False, refused, no negation fabrication event
+PASS J3a verbatim item -> certifiable
+PASS J3b second judge label is 'verbatim'
+PASS J4 unavailable second judge -> item unscored, candidate refused
+PASS J5 second judge contradiction -> decisive and recorded
+PASS J6 verbatim item never calls the second judge
+PASS J7 added_words keeps content words and drops function words
+   split: ['A slow leak often shows up as a damp patch on the ceiling below.']
+PASS J8 metadata line and ALL-CAPS header are dropped
+PASS J9 report shows second_judge_entails=False
+
+10 of 10 assertions passed
+===== base/_test_gen1.py
+   split: ['Copper supply pipes carry water to every fixture in the house.', 'A slow leak often shows up as a damp patch on the ceiling below.', 'Normal pressure is 60 psi for a home.', 'The valve must be closed before any repair.']
+PASS G1 wrapped chunk splits into the 4 expected sentences, header dropped
+PASS G2 every sentence is found in the material (quote_in_material by construction)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 19204.01it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 17044.53it/s]
+   counts: {'status': 'drafted', 'attempted': 4, 'survived': 1, 'sentences_available': 4, 'rejected_bad_number': 1, 'rejected_not_entailed': 1, 'rejected_number_not_in_quote': 0, 'rejected_redundant': 0, 'rejected_unparsed': 1}
+PASS G3a exactly one claim survived
+PASS G3b its quote is sentence 2, copied by code
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 19338.99it/s]
+PASS G3c the surviving item is certifiable at the gate
+PASS G3d rejections counted: 1 bad number, 1 unparsed, 1 wrong-number claim
+PASS G4a nothing survives -> quote mode, origin retrieved_quote
+PASS G4b quote mode returns 3 items
+PASS G4c quote-mode items are certifiable at the gate
+PASS G5 a surviving claim -> claims mode
+PASS G6 no retrieved text -> mode none, no items
+
+11 of 11 assertions passed
+===== base/_test_r3.py
+documents: 5 | usable sentences: 196
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 17033.56it/s]
+T1: 10 certifiable of 10
+PASS T1 10 verbatim real sentences all certify
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 17546.22it/s]
+T2: 9 numeric sentences tested, 0 not caught
+PASS T2 every planted number is refused with number_not_in_quote
+T3 (measurement, not asserted): 20 negated sentences | first judge refused 18 | second judge refused 18 | gate refused 20
+T4a: 5 of 5 invented statements refused
+PASS T4a all invented statements refused as quote_not_found_in_material
+T4b: 15 of 15 mismatched pairs refused
+PASS T4b all mismatched claim/quote pairs refused
+PASS T5 toy sentence -> insufficient_checks
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15564.12it/s]
+T6 draft mode: quote | origin: retrieved_quote | items: 3
+   - Feedback loops are the fundamental mechanism by which systems regulate, amplify, or destabilize themselves over time.
+   - Feedback loop analysis traces how outputs circle back as inputs, asking whether the loop amplifies change, resists it, or produces oscillation over time.
+   - A feedback loop exists when the output of a process becomes an input that influences the process itself.
+PASS T6a assembled draft reaches the gate and certifies; one node
+PASS T6b verify_node true for the certified node
+   narrative coherence: scored score=0.5 
+   narrative consistency: not_run score=None no element pair was close enough to compare
+   narrative citations_verbatim: scored score=1.0 4 of 4 cited passages found word for word; very short (under 30 characters): character
+PASS T7a History document -> attested_narrative
+PASS T7b node action is attested_narrative
+PASS T7c report says advisory and lists checks not run
+PASS S the live record's md5 unchanged
+
+11 of 11 assertions passed
+===== base/_test_multitrial.py
+PASS M1 1 scored + 4 unscored -> not recommended, pass_rate 0.2, unscored 4
+PASS M2 5 good scores -> recommended, pass_rate 1.0, unscored 0
+PASS M3 4 good + 1 unscored -> pass_rate 0.8, recommended
+PASS M4 3 good + 2 unscored -> pass_rate 0.6, not recommended
+PASS M5 all unscored -> not recommended, unscored 5
+PASS M6 5 low scores -> pass_rate 0.0, not recommended
+
+6 of 6 assertions passed
+===== base/_test_keyterms.py
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 20169.24it/s]
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 17367.90it/s]
+PASS K1 a repulsor sentence on the attractor quote is refused for the missing term
+PASS K2 a faithful attractor sentence passes all six checks
+PASS K3 a plural term is matched in the quote
+PASS K4 a sentence with no defined term passes the check
+PASS K5 a two-word term missing from the quote is caught
+PASS K6 an unreadable glossary gives no term list
+PASS K7 with no term list the check is not scored, so nothing is certifiable
+PASS K8 the real glossary loads and includes Repulsor and Attractor
+
+8 of 8 assertions passed
+===== base/_test_supersede2.py
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 19017.09it/s]
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 18059.34it/s]
+PASS 1 A certifies and verifies
+PASS 2 supersede -> superseded: one new entry and one supersede node, new id returned
+   supersede result: {'status': 'superseded', 'old_node_id': '20261110_161505_Human_9bb4793b2f4b', 'new_node_id': '20261110_161505_Human_2a99f9d7925d'}
+   audit_integrity = {'verified': 3, 'tamper_detected': 0, 'chain': {'intact': True, 'nodes': 3, 'breaks_at': None, 'reason': None}}
+PASS 3 both entries verify; the chain is intact and every node verifies
+PASS 4 A is superseded by B, read from a supersede node that names both; B is current
+PASS 5 A's content, payload, hash, time and author are unchanged by supersession
+PASS 6 neither payload carries a supersedes or superseded_by key
+PASS 7 get_predecessor(B) returns A
+   get_current_version(A) = {'current_node_id': '20261110_161505_Human_2a99f9d7925d', 'is_current': False, 'lineage': ['20261110_161505_Human_9bb4793b2f4b', '20261110_161505_Human_2a99f9d7925d']}
+PASS 8 get_current_version(A) leads to B
+PASS 9 second supersession of A refused, no prompt, nothing written
+PASS 10 unknown node id refused, no prompt, nothing written
+PASS 11 answering no -> supersession_denied, B still current, nothing written
+PASS 12 gate-refused text -> supersession_denied, no prompt, nothing written, B still current
+   narrative over evidence: status = supersession_refused | nodes added = 0
+PASS 13 narrative over evidence -> supersession_refused, no prompt, nothing written, B still current
+PASS 14 a test_write node cannot be superseded, no prompt, nothing written
+   narrative supersede result: {'status': 'superseded', 'old_node_id': '20261110_161506_Human_77c3effb3d72', 'new_node_id': '20261110_161506_Human_67aff17456c9'}
+PASS 15 narrative attested, then narrative over narrative -> superseded: one new entry and one supersede node
+   audit_integrity = {'verified': 7, 'tamper_detected': 0, 'chain': {'intact': True, 'nodes': 7, 'breaks_at': None, 'reason': None}}
+PASS 16 narrative pair verifies, linked by a supersede node, lineage resolves, chain intact
+PASS 17 evidence over narrative -> supersession_refused, no prompt, nothing written
+PASS 18 narrative answered no -> supersession_denied, N2 still current, nothing written
+PASS 19 the live record's md5 is unchanged
+
+19 of 19 assertions passed
+===== base/_test_supersede3.py
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 19375.44it/s]
+PASS 1 evidence node A certifies and verifies; the record refuses to change it
+   chain after tampering with A: {'intact': False, 'nodes': 1, 'breaks_at': 1, 'reason': 'a field of this node has changed'}
+PASS 2 A tampered: verify_node finds it, and the chain breaks at A
+   refusal: {'status': 'supersession_refused', 'detail': '20261110_161512_Human_0bc66c8e8d97 does not verify against its stored hash, so it cannot be superseded'}
+PASS 3 tampered evidence node -> supersession_refused, no prompt, nothing written, no link
+PASS 4 refusal detail says the node does not verify
+PASS 5 checking A writes nothing: the scratch record is byte for byte the same after every check
+PASS 6 writing after the tamper restores the record's two refusals
+PASS 7 tampered narrative node -> supersession_refused, no prompt, nothing written, no link
+PASS 8 an untampered node still supersedes: one new entry and one supersede node
+   audit_integrity = {'verified': 3, 'tamper_detected': 2, 'chain': {'intact': False, 'nodes': 1, 'breaks_at': 1, 'reason': 'a field of this node has changed'}}
+PASS 9 audit_integrity reports exactly the 2 tampered nodes, and the chain breaks at the first of them
+PASS 10 the live record's md5 is unchanged
+
+10 of 10 assertions passed

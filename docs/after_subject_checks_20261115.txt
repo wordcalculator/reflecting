@@ -1,0 +1,20 @@
+3927d0d88465d8fab8fd79aa19119540  tangle/record.db
+service/_test_service.py     91 of 91 assertions passed
+service/_test_convlog.py     19 of 19 assertions passed
+tangle/_test_tangle.py       22 of 22 assertions passed
+interface/_test_ui.py        33 of 33 assertions passed
+interface/_test_explore.py   16 of 16 assertions passed
+interface/_test_talk.py      15 of 15 assertions passed
+base/_test_gate1.py          10 of 10 assertions passed
+base/_test_gate2.py          11 of 11 assertions passed
+base/_test_gate3.py          11 of 11 assertions passed
+base/_test_gate4.py          17 of 17 assertions passed
+base/_test_gate5.py          10 of 10 assertions passed
+base/_test_gate6.py          12 of 12 assertions passed
+base/_test_gen1.py           11 of 11 assertions passed
+base/_test_r3.py             11 of 11 assertions passed
+base/_test_multitrial.py     6 of 6 assertions passed
+base/_test_keyterms.py       8 of 8 assertions passed
+base/_test_supersede2.py     19 of 19 assertions passed
+base/_test_supersede3.py     10 of 10 assertions passed
+3927d0d88465d8fab8fd79aa19119540  tangle/record.db

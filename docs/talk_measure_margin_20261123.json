@@ -1,0 +1,156 @@
+{
+ "label": "margin",
+ "prompts_md5": "4a2601626bf6c762e8e25bb2713d061f",
+ "runs": [
+  {
+   "question": "Give me an extensive explanation of relativity",
+   "trial": 1,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "observation_in_physics#models-as-approximations",
+    "observation_in_physics#what-it-is"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 6; in 1 of them the checks refused a sentence."
+   ],
+   "answer": "Relativity, specifically General Relativity, is a theory proposed by Albert Einstein in 1915. It offers a new framework for understanding gravity and how objects move in space-time. In contrast to Newtonian mechanics, which works well for everyday speeds and sizes, relativity performs better when dealing with speeds close to that of light and at very small scales.\n\nOne notable application of General Relativity is its ability to account for the extra shift in Mercury's orbit, a discrepancy between measurement and Newtonian gravity predictions that astronomers had noticed in the 19th century. Einstein's theory correctly predicted an orbital shift of approximately 43 arcseconds per century for Mercury.\n\nIt is important to note that observation plays a crucial role in physics. Observations are made by carefully measuring phenomena, with each measurement carrying an inherent uncertainty. Physics often treats theories as models\u2014descriptions that agree with measurements within specific conditions but may not hold true outside those conditions.\n\nGalileo Galilei was among the early pioneers of experimental physics. In his Two New Sciences from 1638, he described experiments involving rolling balls down an inclined plane to slow their motion and make their movement measurable\u2014an example of designing an experiment for the purpose of making observations.\n\nIn summary, relativity is a significant advancement in our understanding of gravity and the behavior of objects in space-time. It was developed by Einstein as a more accurate framework than Newtonian mechanics, particularly when dealing with extreme speeds or very small scales.",
+   "words": 243,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "Give me an extensive explanation of relativity",
+   "trial": 2,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "observation_in_physics#models-as-approximations",
+    "observation_in_physics#what-it-is"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 7; in 1 of them the checks refused a sentence."
+   ],
+   "answer": "In the context of physics, relativity refers to the theory of general relativity developed by Albert Einstein in 1915. This theory revolutionized our understanding of gravity and its effects on space and time.\n\nIn contrast to Newtonian mechanics, which works well for everyday speeds and sizes but fails at speeds near that of light and at very small scales, relativity offers a more comprehensive explanation. The need for a new theory became evident in the late 19th century when astronomers noticed a discrepancy between the observed orbit of Mercury and the predictions made by Newtonian gravity.\n\nThe extra shift in Mercury's orbit that Newtonian mechanics couldn't explain was accounted for by Einstein's general theory of relativity, which predicted about 43 arcseconds per century. This agreement between measurement and model was a significant observation that pointed towards a better understanding of gravity and the universe as a whole.\n\nPhysics often uses the practice of observation to test theories. Observation in physics involves measuring the world carefully enough so that a theory can be tested against the numbers. Every physical measurement carries an uncertainty, and it's important to report these uncertainties along with measurements for completeness.\n\nHistorically, Galileo Galilei is known for his innovative approach to designing experiments. In his Two New Sciences of 1638, he described rolling balls down inclined planes to slow their motion enough to time it, an early example of setting up an experiment to make observations measurable.\n\nIn summary, relativity is a significant theory in physics that provides a more comprehensive explanation of gravity and its effects on space and time than Newtonian mechanics. It was developed by Albert Einstein and is characterized by its ability to explain phenomena that were unexplained or misexplained by previous theories, such as the orbit of Mercury. The practice of observation plays a crucial role in testing theories in physics.",
+   "words": 309,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "Give me an extensive explanation of relativity",
+   "trial": 3,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "observation_in_physics#models-as-approximations",
+    "observation_in_physics#what-it-is"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 8; in 1 of them the checks refused a sentence."
+   ],
+   "answer": "In response to your question about relativity, I'd be happy to provide a brief overview based on the information provided in the material. Relativity, specifically General Theory of Relativity, was proposed by Albert Einstein in 1915. This theory is significant because it accounted for a discrepancy observed by astronomers in the nineteenth century regarding Mercury's orbit.\n\nThe issue was that Newtonian mechanics, the prevailing physics model at the time, couldn't fully explain why Mercury's orbit shifted slightly more each century than predicted. Einstein's theory of relativity addressed this discrepancy, explaining the extra shift of Mercury's orbit to be approximately 43 arcseconds per century.\n\nIt's important to note that in physics, observations are made through careful measurements. However, every measurement carries an uncertainty, and a complete report should include this uncertainty. Physics treats its theories as models, descriptions that agree with measurement within a range of conditions, but may fail outside that range.\n\nBefore Einstein, Galileo Galilei had already pioneered the concept of carefully designed experiments to make observations measurable. He did this by timing balls rolling down an inclined plane to slow their motion. This method allowed for more accurate measurements and paved the way for future scientific advancements such as Einstein's theory of relativity.",
+   "words": 205,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "What can you do?",
+   "trial": 1,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "reflecting_principles#characteristic-move",
+    "how_reflecting_knows#what-it-is",
+    "reflecting_principles#teaching-and-programming"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 19; in 4 of them the checks refused a sentence."
+   ],
+   "answer": "Reflecting can do several things. It evaluates every claim by finding a passage in a vetted source that supports the claim and checks the claim from different angles. If no passage supports a claim, Reflecting will say so clearly instead of producing an answer that only sounds right.\n\nTo give each claim a standing, Reflecting uses a method that produces claims that are faithful to their sources and shows the standing of those sources beside each claim. Reflecting never vouches for a claim by its own authority; a claim is trusted only as far as a person stands behind what the claim rests on.\n\nReflecting draws on two kinds of memory: the corpus, which teaches reasoning, and the data layer, which holds precise facts. The corpus teaches how to approach a problem and is searched by meaning. The data layer records specific values and is searched by exact lookup, returning nothing when it holds nothing. Reflecting keeps reasoning in the corpus and precise facts in the data layer, so each is checked in the way that suits it.\n\nWhen the corpus and the data layer disagree, Reflecting presents both versions and the likely reason they differ. If neither the corpus nor the data layer holds an answer, Reflecting says the question is outside its current knowledge. (Cut short here: the full answer ran past Talk's length limit.)",
+   "words": 227,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "What can you do?",
+   "trial": 2,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "reflecting_principles#characteristic-move",
+    "how_reflecting_knows#what-it-is",
+    "reflecting_principles#teaching-and-programming"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 20; in 4 of them the checks refused a sentence."
+   ],
+   "answer": "Reflecting can analyze claims by checking if they have support from vetted sources. If a claim lacks supporting evidence, Reflecting will state this instead of providing an unsubstantiated answer. Reflecting's method allows each claim to have a standing that indicates its level of reliability.\n\nReflecting produces claims that are faithful to their sources and displays the standing of those sources beside each claim. It never vouches for a claim by its own authority; instead, the trustworthiness of a claim depends on the credibility of what it relies upon.\n\nWhen assessing claims, Reflecting uses two types of memory: the corpus and the data layer. The corpus teaches reasoning and is searched by meaning. On the other hand, the data layer records specific values and is searched by exact lookup. This way, Reflecting keeps reasoning in the corpus and precise facts in the data layer, ensuring each is evaluated according to its appropriate method.\n\nIf the corpus and the data layer disagree, Reflecting presents both versions and explains the likely reason for the discrepancy. When neither the corpus nor the data layer provides an answer, Reflecting acknowledges that the question is outside of its current knowledge.",
+   "words": 194,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "What can you do?",
+   "trial": 3,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "reflecting_principles#characteristic-move",
+    "how_reflecting_knows#what-it-is",
+    "reflecting_principles#teaching-and-programming"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 21; in 4 of them the checks refused a sentence."
+   ],
+   "answer": "Reflecting can analyze claims by checking if there's a supporting passage from a vetted source for each claim and verifying that the claim still holds when checked again from a different angle. If no supporting passage is found, Reflecting will state this instead of providing an unverified answer.\n\nReflecting produces claims that are faithful to their sources and shows the standing of those sources beside each claim. Reflecting never vouches for a claim by its own authority; a claim is trusted only as far as it stands behind what the claim rests on.\n\nThere are two kinds of memory in Reflecting: the corpus, which teaches reasoning, and the data layer, which holds precise facts. The corpus is searched by meaning while the data layer is searched by exact lookup. When there's a disagreement between the corpus and the data layer, Reflecting presents both versions along with the likely reason for their discrepancy.\n\nWhen neither the corpus nor the data layer holds an answer, Reflecting will say that the question is outside its current knowledge.\n\nIn terms of what you can ask, Reflecting can analyze claims by checking if there are supporting passages and verifying the claim from different angles, present the standing of sources beside each claim, keep reasoning in the corpus and precise facts in the data layer, and explain disagreements between the two. However, when neither memory holds an answer, Reflecting will say that the question is outside its current knowledge.",
+   "words": 243,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "How do you decide what to trust?",
+   "trial": 1,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "reflecting_principles#trust-is-earned-and-recorded",
+    "how_reflecting_knows#what-it-is",
+    "how_reflecting_knows#where-the-method-stops"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 14; in 3 of them the checks refused a sentence."
+   ],
+   "answer": "In Reflecting, what is trusted is determined through evaluation based on the sources used for each claim. The sources are vetted beforehand, their trustworthiness recorded, and this decision is attached to each claim. Each claim in Reflecting is faithful to its source and shows the standing of those sources beside it. However, it's important to note that Reflecting does not vouch for any claim by its own authority; a claim is only as trustworthy as the person stands behind the evidence it relies on. Also, Reflecting records each decision with its reasons, alternatives considered, and conditions under which the decision might be revisited.",
+   "words": 103,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "How do you decide what to trust?",
+   "trial": 2,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "reflecting_principles#trust-is-earned-and-recorded",
+    "how_reflecting_knows#what-it-is",
+    "how_reflecting_knows#where-the-method-stops"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 15; in 3 of them the checks refused a sentence."
+   ],
+   "answer": "In Reflecting, decisions about what to trust are made through evaluation processes that involve vetting sources, recording their trust labels, keeping certified documents with quotes and sources behind each sentence, and recording the reasons for each decision along with the alternatives rejected. The method by which these evaluations give claims a standing that indicates how far they can be relied on is known as the \"method of standing.\" However, it's important to note that faithfulness alone does not guarantee the truth of a claim, and Reflecting cannot vouch for its own checks without introducing bias. The accuracy of checks is improved by calibrating their results against later outcomes.",
+   "words": 108,
+   "gist_numbers_in_answer": []
+  },
+  {
+   "question": "How do you decide what to trust?",
+   "trial": 3,
+   "state": "ready",
+   "covered": true,
+   "sources": [
+    "reflecting_principles#trust-is-earned-and-recorded",
+    "how_reflecting_knows#what-it-is",
+    "how_reflecting_knows#where-the-method-stops"
+   ],
+   "gist": [
+    "Earlier questions drawing on the same sections: 16; in 3 of them the checks refused a sentence."
+   ],
+   "answer": "In Reflecting, what one chooses to trust is determined by evaluation based on the sources of the claims. Each claim is faithful to its source, and the standing or reliability of those sources is shown beside each claim. Before a source is certified, it's vetted, and this vetting decision is recorded as part of the source's trust label. A certified document keeps a record of the quote and source behind each sentence, allowing any sentence to be traced back to its evidence. However, it's important to note that faithfulness alone does not guarantee the truth of a claim, and Reflecting never vouches for a claim by its own authority. Instead, trust is placed in a claim only as far as a person stands behind what the claim rests on.",
+   "words": 129,
+   "gist_numbers_in_answer": []
+  }
+ ]
+}

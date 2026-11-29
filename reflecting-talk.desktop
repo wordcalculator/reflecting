@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Reflecting
+Comment=Talk with Reflecting (scratch record)
+Exec=/home/YOUR_USER/reflecting/start_talk.sh
+Icon=accessories-dictionary
+Terminal=false
+Categories=Utility;

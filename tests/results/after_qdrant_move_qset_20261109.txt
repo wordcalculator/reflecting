@@ -1,0 +1,52 @@
+Question set run 2026-11-09 13:36 against pilot_drafts (304 sections)
+
+CONTAMINATION: a test question must not appear word for word inside the corpus
+PASS C    questions found inside the corpus: none
+
+RETRIEVAL: the expected document appears in the top 3 meaning results
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 16290.71it/s]
+PASS R01  in pilot_drafts, expected reflecting_glossary, rank 1 | top: reflecting_glossary 0.460, describe_before_interpreting 0.422, how_a_model_observes 0.416
+PASS R02  in pilot_history, expected decision_log_reflecting, rank 1 | top: decision_log_reflecting 0.658, decision_log_reflecting 0.331, decision_log_reflecting 0.324
+PASS R03  in pilot_history, expected decision_log_reflecting, rank 1 | top: decision_log_reflecting 0.405, decision_log_ecosystem 0.236, decision_log_ecosystem 0.177
+PASS R04  in pilot_history, expected decision_log_ecosystem, rank 1 | top: decision_log_ecosystem 0.409, decision_log_reflecting 0.409, decision_log_reflecting 0.366
+PASS R05  in pilot_drafts, expected describe_before_interpreting, rank 2 | top: contemplative_attention 0.416, describe_before_interpreting 0.383, observation_root 0.370
+PASS R06  in pilot_drafts, expected kinds_of_inference, rank 1 | top: kinds_of_inference 0.635, kinds_of_inference 0.614, kinds_of_inference 0.559
+PASS R07  in pilot_drafts, expected calibration_and_uncertainty, rank 1 | top: calibration_and_uncertainty 0.461, how_reflecting_knows 0.322, reflecting_principles 0.302
+PASS R08  in pilot_drafts, expected heuristics_and_their_failures, rank 1 | top: heuristics_and_their_failures 0.468, contemplative_attention 0.408, heuristics_and_their_failures 0.374
+PASS R09  in pilot_drafts, expected observing_the_learner, rank 1 | top: observing_the_learner 0.439, observation_in_the_arts 0.404, observing_the_learner 0.402
+PASS R10  in pilot_drafts, expected ethics_of_observation, rank 1 | top: ethics_of_observation 0.300, ethics_of_observation 0.296, how_reflecting_knows 0.292
+PASS R11  in pilot_drafts, expected statistical_observation, rank 1 | top: statistical_observation 0.481, social_prediction 0.386, statistical_observation 0.326
+PASS R12  in pilot_drafts, expected observation_in_chemistry, rank 1 | top: observation_in_chemistry 0.557, observation_in_chemistry 0.492, observation_in_chemistry 0.471
+PASS R13  in pilot_drafts, expected social_prediction, rank 1 | top: social_prediction 0.538, observation_in_physics 0.376, observation_in_physics 0.325
+PASS R14  in pilot_drafts, expected sources_and_testimony, rank 1 | top: sources_and_testimony 0.420, sources_and_testimony 0.376, observation_root 0.338
+PASS R15  in pilot_drafts, expected learning_from_failure, rank 1 | top: learning_from_failure 0.643, learning_from_failure 0.526, learning_from_failure 0.518
+PASS R16  in pilot_drafts, expected how_a_model_observes, rank 1 | top: how_a_model_observes 0.717, how_a_model_observes 0.679, how_a_model_observes 0.629
+PASS R17  in pilot_drafts, expected corpus_document_standard, rank 1 | top: corpus_document_standard 0.753, corpus_document_standard 0.725, corpus_document_standard 0.685
+PASS R18  in pilot_drafts, expected asking_good_questions, rank 2 | top: how_a_model_observes 0.458, asking_good_questions 0.455, asking_good_questions 0.450
+PASS R19  in pilot_drafts, expected vetting_and_review, rank 1 | top: vetting_and_review 0.589, vetting_and_review 0.562, vetting_and_review 0.550
+
+GAP: an off-corpus question finds no meaning result above 0.25 (provisional)
+PASS G01  top 0.148 scientific_method | Who won the 1998 football World Cup?
+PASS G02  top 0.148 self_observation | How long should sourdough dough rise before baking?
+PASS G03  top 0.147 field_observation | What is the current population of Lagos?
+PASS G04  top 0.132 corpus_document_standard | How do I file a quarterly sales tax return?
+
+GATE: the gate reaches the expected verdict, and is certifiable only where the item expects it
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 16696.54it/s]
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 16063.26it/s]
+PASS T01  gate=pass (expected pass), certifiable=True, checks not passed: none | quote: Repulsor — In prompt design, a repulsor is a forbidden state the model moves away from, pr
+PASS T02  gate=fail (expected fail), certifiable=False, checks not passed: quote_entails_sentence, second_judge_entails | quote: Repulsor — In prompt design, a repulsor is a forbidden state the model moves away from, pr
+PASS T03  gate=fail (expected fail), certifiable=False, checks not passed: quote_entails_sentence, second_judge_entails, negation_parity | quote: Unscored — An unscored item is one whose check could not run; in Reflecting an unscored it
+PASS T04  gate=fail (expected fail), certifiable=False, checks not passed: quote_entails_sentence, second_judge_entails, number_containment | quote: The Reflecting charter weighs a false acceptance as fifty times more costly than a false r
+
+KNOWN DEFECTS AND LIMITATIONS: each passes while the problem remains
+PASS K01  top: asking_good_questions 0.146 | Known defect: asking_good_questions uses this question as an example, so an off-corpus control now matches corpus text. Passes while the defect remains; fails once the example is replaced.
+PASS K02  gate=fail (expected fail), certifiable=False, checks not passed: number_containment | quote: The Reflecting charter weighs a false acceptance as fifty times more costly than a false r | Known limitation: the number check compares digits only, so 50 is not found in a quote that says fifty. A false refusal, which the charter accepts as the cheaper error.
+
+COVERAGE REVIEW (for a person to answer; not scored):
+  - Is there a way of observing a person would ask about that no document teaches?
+  - Does every reasoning document say where its method breaks down (CORPUS_GUIDE Layer 5)?
+  - Can the corpus answer how to correct a certified entry, not only how to create one?
+  - Is there a document a learner could start from without knowing Reflecting's terms?
+
+SUMMARY: contamination 1 of 1 | retrieval 19 of 19 | gap 4 of 4 | gate 4 of 4 | known 2 of 2

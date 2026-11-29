@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflecting</title>
+<style>
+:root {
+  --bg: #f4f1ea; --panel: #fffdf8; --ink: #23211d; --muted: #6e695f; --line: #ddd6c8;
+  --accent: #2f5d62; --accent-soft: #dce9e8; --low: #b5523b; --mid: #c79a2e; --high: #4c7a4f;
+  --ground: #6f7f9a; --lamp-off: #d9d3c6; --lamp-on: #d9822b; --user: #e9e4d8; --shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1d1e; --panel: #24272a; --ink: #e8e4dc; --muted: #9d978c; --line: #3a3e42;
+    --accent: #7fb3b8; --accent-soft: #2c3b3d; --low: #d9775f; --mid: #dcb455; --high: #7fae82;
+    --ground: #9fb0cc; --lamp-off: #3a3e42; --lamp-on: #f0a050; --user: #30343a; --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.banner { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding: 8px 16px; background: var(--accent); color: #fff; font-size: 13px; }
+.banner strong { letter-spacing: .04em; }
+.mode { background: rgba(255,255,255,.18); padding: 2px 10px; border-radius: 999px; }
+.mode.live { background: #f0a050; color: #1b1300; font-weight: 600; }
+.tools { display: flex; gap: 6px; margin-left: auto; }
+@media (max-width: 860px) { .tools { margin-left: 0; } }
+.tool { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; padding: 3px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+#clearBtn { min-width: 64px; text-align: center; }
+.tool.warn { background: #f0a050; color: #1b1300; border-color: #f0a050; font-weight: 600; }
+.app { display: grid; grid-template-columns: 1fr 300px; gap: 16px; padding: 16px; max-width: 1180px; margin: 0 auto; }
+@media (max-width: 860px) { .app { grid-template-columns: 1fr; } }
+.chat { display: flex; flex-direction: column; min-height: 70vh; min-width: 0; }
+.log { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-bottom: 12px; }
+.msg { max-width: 760px; overflow-wrap: anywhere; }
+.msg.user { align-self: flex-end; background: var(--user); padding: 10px 14px; border-radius: 14px 14px 4px 14px; }
+.msg.bot { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.msg.bot p { margin: 0 0 10px; }
+.msg .note { font-size: 13px; color: var(--muted); }
+.msg .working { color: var(--muted); font-size: 14px; }
+.msg .err { color: var(--low); }
+.dash { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; }
+.gauge { text-align: center; width: 104px; }
+.gauge svg { display: block; margin: 0 auto; }
+.gauge .name { font-size: 12px; color: var(--muted); }
+.gauge .band { font-size: 13px; font-weight: 600; }
+.gear { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.gear .slots { display: flex; gap: 3px; }
+.gear .slot { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; color: var(--muted); }
+.gear .slot.on { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+.gear .name { font-size: 12px; color: var(--muted); }
+.lamps { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 180px; }
+.lamp { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--lamp-off); color: var(--muted); }
+.lamp.on { background: var(--lamp-on); color: #1b1300; font-weight: 600; }
+.info-btn { margin-left: auto; background: none; border: 1px solid var(--line); color: var(--accent); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+.composer { display: flex; gap: 8px; position: sticky; bottom: 0; background: var(--bg); padding: 10px 0; }
+.composer textarea { flex: 1; min-width: 0; resize: vertical; min-height: 46px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; }
+.composer button, .primary { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 0 18px; font: inherit; font-weight: 600; cursor: pointer; }
+.composer button:disabled { opacity: .5; cursor: not-allowed; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; align-self: start; position: sticky; top: 12px; box-shadow: var(--shadow); }
+.panel h2 { font-size: 14px; margin: 0 0 4px; }
+.panel .sub { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+.panel h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { flex: 1; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 13px; cursor: pointer; }
+.seg button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.narrow { margin-top: 14px; font-size: 13px; }
+.narrow summary { cursor: pointer; color: var(--accent); margin-bottom: 6px; }
+.panel select { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; }
+.panel label.chk { display: flex; gap: 8px; align-items: center; font-size: 13px; margin: 4px 0; }
+.panel label.chk.off { color: var(--muted); }
+.consequence { font-size: 13px; padding: 9px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); }
+.panel-head { display: flex; align-items: center; gap: 8px; }
+.help-icon { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; cursor: pointer; display: none; padding: 0; }
+.helpbox { position: relative; margin-top: 14px; }
+.helpbox .hide { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; }
+.helpbox .consequence { padding-right: 44px; }
+.helpbox .hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
+.drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; }
+.drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(560px, 100%); background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding: 18px 20px 30px; transform: translateX(100%); transition: transform .2s ease; }
+.open .drawer-bg { display: block; } .open .drawer { transform: none; }
+.drawer h2 { margin: 0 0 4px; font-size: 18px; }
+.drawer h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 20px 0 8px; }
+.close { float: right; background: none; border: 0; font-size: 22px; color: var(--muted); cursor: pointer; }
+.src { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; overflow-wrap: anywhere; }
+.src .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; margin-left: 6px; }
+.tag.vouched { background: var(--high); color: #fff; }
+.tag.working_ground { background: var(--ground); color: #fff; }
+.tag.drafted { background: var(--lamp-off); color: var(--ink); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pass { color: var(--high); font-weight: 600; } .fail { color: var(--low); font-weight: 600; }
+.limits li, .gist li { font-size: 13px; margin-bottom: 4px; }
+.gist .rests { font-size: 12px; color: var(--muted); }
+.approve { margin-top: 10px; border: 1px dashed var(--accent); border-radius: 10px; padding: 12px; }
+.approve .primary, .approve .secondary { padding: 8px 14px; margin-top: 8px; margin-right: 6px; }
+.secondary { background: none; color: var(--accent); border: 1px solid var(--accent); border-radius: 10px; font: inherit; cursor: pointer; }
+.approve .primary:disabled { opacity: .45; cursor: not-allowed; }
+.empty { color: var(--muted); font-size: 13px; }
+.copy { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 3px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+.msg.user .copy { display: block; margin: 6px 0 0 auto; }
+.dash .info-btn + .copy { margin-left: 6px; }
+.conv { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; background: none; width: 100%; text-align: left; color: var(--ink); font: inherit; }
+.conv:hover { border-color: var(--accent); }
+.conv.current { border-color: var(--accent); background: var(--accent-soft); }
+.conv .meta { font-size: 12px; color: var(--muted); }
+.turn { border-bottom: 1px solid var(--line); padding: 8px 0; font-size: 14px; overflow-wrap: anywhere; }
+.turn .who { font-size: 12px; color: var(--muted); }
+.back { background: none; border: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; padding: 0; margin-bottom: 8px; }
+.primary.small { padding: 6px 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="banner">
+  <strong>REFLECTING</strong>
+  <span class="mode" id="mode">...</span>
+  <span class="tools">
+    <button class="tool" id="newBtn" title="Open a fresh conversation in a new window; both share one log">New conversation</button>
+    <button class="tool" id="histBtn" title="Every conversation, kept in the log">History</button>
+    <button class="tool" id="clearBtn" title="Clear this screen; the log keeps everything">Clear</button>
+  </span>
+</div>
+
+<div class="app">
+  <main class="chat">
+    <div class="log" id="log"></div>
+    <div class="composer">
+      <textarea id="q" maxlength="500" placeholder="Ask anything."></textarea>
+      <button id="send">Send</button>
+    </div>
+  </main>
+
+  <aside class="panel" aria-label="Query settings">
+    <div class="panel-head">
+      <button class="help-icon" id="helpIcon" title="Show help" aria-label="Show help">?</button>
+      <h2>This query</h2>
+    </div>
+    <p class="sub">Set how careful the next question should be. The checks themselves never change.</p>
+    <h3>How careful</h3>
+    <div class="seg" id="depth"></div>
+    <details class="narrow">
+      <summary>Narrow the search</summary>
+      <select id="group" aria-label="Topic"></select>
+    </details>
+    <h3>Sources</h3>
+    <label class="chk"><input type="checkbox" checked disabled> Corpus</label>
+    <label class="chk" id="webLabel"><input type="checkbox" id="web"> Web</label>
+    <div class="helpbox" id="helpbox">
+      <button class="hide" id="hideHelp" title="Hide help">Hide</button>
+      <div class="consequence" id="consequence"></div>
+      <p class="hint">The dials under each answer show how familiar the question is and how far its sources are vouched for. The lights stay dark unless something needs your attention. The detail behind each answer is under Information.</p>
+    </div>
+  </aside>
+</div>
+
+<div id="drawerwrap">
+  <div class="drawer-bg" id="drawerbg"></div>
+  <aside class="drawer" id="drawer" aria-label="Information"></aside>
+</div>
+
+<script>
+// The Talk page. Every word about care, dials, standings, lights, checks, the gist and the limits comes from
+// labels.py through /api/wording; answers, sources, dials, lights and the gist come from the service.
+const $ = (s) => document.querySelector(s);
+let W = null;                       // the wording, from /api/wording
+let care = "talk";                  // the care level for the next question
+let current = null;                 // this window's conversation id, from the service's log
+const answers = {};                 // answers shown in this window, by answer id, for Information
+
+function escapeHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+}
+async function api(path, options) {
+  const r = await fetch(path, options);
+  let body = {};
+  try { body = await r.json(); } catch (e) { body = {}; }
+  return { ok: r.ok, status: r.status, body: body };
+}
+function when(s) { return String(s || "").replace("T", " ").slice(0, 16); }
+function setCurrent(id) {
+  current = id || null;
+  try { sessionStorage.setItem("reflecting_current", current || ""); } catch (e) {}
+}
+
+// How careful.
+function setCare(level) {
+  care = level;
+  document.querySelectorAll("#depth button").forEach(b => b.classList.toggle("on", b.dataset.d === level));
+  $("#consequence").textContent = W.care[level].text;
+}
+
+// The dials. Familiarity has three bands; Source trust also reads None and Working ground.
+const ANGLE = { none: -86, working_ground: -74, low: -60, middle: 0, high: 60 };
+const COLOR = { none: "var(--muted)", working_ground: "var(--ground)", low: "var(--low)", middle: "var(--mid)", high: "var(--high)" };
+function arc(a0, a1) {
+  const r = 38, cx = 50, cy = 48;
+  const p = (a) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1);
+  return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+}
+function gauge(dial, band) {
+  const name = W.dials[dial], word = band ? W.bands[band] : "";
+  const a = ANGLE[band] == null ? -86 : ANGLE[band];
+  return `<div class="gauge" title="${escapeHtml(name)}: ${escapeHtml(word)}">
+    <svg width="100" height="58" viewBox="0 0 100 58" aria-hidden="true">
+      <path d="${arc(-90,-30)}" stroke="var(--low)" stroke-width="7" fill="none" opacity=".55"/>
+      <path d="${arc(-30,30)}" stroke="var(--mid)" stroke-width="7" fill="none" opacity=".55"/>
+      <path d="${arc(30,90)}" stroke="var(--high)" stroke-width="7" fill="none" opacity=".55"/>
+      <line x1="50" y1="48" x2="50" y2="16" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" transform="rotate(${a} 50 48)"/>
+      <circle cx="50" cy="48" r="4" fill="var(--ink)"/>
+    </svg>
+    <div class="band" style="color:${COLOR[band] || "var(--muted)"}">${escapeHtml(word)}</div>
+    <div class="name">${escapeHtml(name)}</div></div>`;
+}
+function gear(level) {
+  const slots = W.care_levels.map(k => `<span class="slot ${k === level ? "on" : ""}" title="${escapeHtml(W.care[k].name)}">${escapeHtml(W.care[k].name.charAt(0))}</span>`).join("");
+  return `<div class="gear"><div class="slots">${slots}</div><div class="name">How careful</div></div>`;
+}
+function lamps(lights) {
+  if (!lights) return "";
+  return `<div class="lamps">${Object.keys(W.lights).map(k => `<span class="lamp ${lights[k] ? "on" : ""}">${escapeHtml(W.lights[k])}</span>`).join("")}</div>`;
+}
+
+// The conversation on screen.
+function add(role, html) {
+  const d = document.createElement("div");
+  d.className = "msg " + role; d.innerHTML = html; $("#log").appendChild(d);
+  d.scrollIntoView({ behavior: "smooth", block: "end" });
+  return d;
+}
+function showUser(q) { add("user", escapeHtml(q) + `<button class="copy" data-copy="${escapeHtml(q)}">Copy</button>`); }
+
+// The answer, plainly: Talk's text, or the sentences the checks passed. Refused sentences are counted, never shown here.
+function answerText(a) {
+  if (a.care === "talk" || a.mode === "catalogue") return { lines: (a.text || "").split(/\n+/).filter(Boolean), refused: 0 };
+  const items = (a.verdict && a.verdict.items) || [];
+  return { lines: items.filter(it => it.verdict === "pass").map(it => it.sentence), refused: items.filter(it => it.verdict !== "pass").length };
+}
+function renderAnswer(box, a) {
+  if (a.state === "error") { box.innerHTML = `<p class="err">${escapeHtml(a.error)}</p>`; return; }
+  const t = answerText(a);
+  const body = t.lines.length ? t.lines.map(x => `<p>${escapeHtml(x)}</p>`).join("")
+                              : `<p class="note">No sentence passed the checks. Information shows why.</p>`;
+  const refused = t.refused ? `<p class="note">${t.refused} sentence${t.refused > 1 ? "s were" : " was"} refused by the checks; Information shows which.</p>` : "";
+  box.innerHTML = body + refused +
+    `<div class="dash">${gauge("familiarity", a.familiarity)}${gauge("source_trust", a.source_trust)}${gear(a.care)}${lamps(a.lights)}
+     <button class="info-btn" data-info="${escapeHtml(a.answer_id)}">Information</button><button class="copy" data-copy="${escapeHtml(t.lines.join(" "))}">Copy</button></div>`;
+}
+
+async function send() {
+  const q = $("#q").value.trim(); if (!q) return;
+  $("#send").disabled = true;
+  const r = await api("/api/talk/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question: q, care: care, group: $("#group").value || null, conversation_id: current,
+                           web: $("#web").checked }) });
+  if (!r.ok) { add("bot", `<p class="err">${escapeHtml(r.body.error || "The question could not be asked.")}</p>`); $("#send").disabled = false; return; }
+  $("#q").value = "";
+  showUser(q);
+  const box = add("bot", `<p class="working">Working...</p>`);
+  const id = r.body.answer_id, started = Date.now();
+  const poll = async () => {
+    const v = await api("/api/answer/" + id);
+    if (!v.ok) { box.innerHTML = `<p class="err">${escapeHtml(v.body.error || "The answer was lost.")}</p>`; $("#send").disabled = false; return; }
+    const a = v.body;
+    if (a.state === "working") { box.innerHTML = `<p class="working">Working... ${Math.round((Date.now() - started) / 1000)} s</p>`; setTimeout(poll, 1000); return; }
+    answers[a.answer_id] = a;
+    if (a.conversation_id) setCurrent(a.conversation_id);
+    renderAnswer(box, a);
+    $("#send").disabled = false;
+  };
+  poll();
+}
+
+// Information: the sources and their standing, the checks, approval for the record, the gist, and the limits.
+async function openInfo(id) {
+  const fresh = await api("/api/answer/" + id);
+  const a = fresh.ok ? fresh.body : answers[id];
+  if (!a) return;
+  answers[id] = a;
+  const srcs = (a.sources || []).length ? a.sources.map(s => `<div class="src">
+      <div><strong>${escapeHtml(s.title || s.chunk_id)}</strong>${s.section ? " · " + escapeHtml(s.section) : ""}<span class="tag ${escapeHtml(s.standing)}">${escapeHtml(W.standing[s.standing] || s.standing)}</span></div>
+      <div class="meta">${escapeHtml(s.stage || "")}${s.chunk_id ? " · " + escapeHtml(s.chunk_id) : ""}</div>
+      <div class="meta">“${escapeHtml(s.excerpt)}${(s.excerpt || "").length >= 400 ? "…" : ""}”</div></div>`).join("")
+    : `<p class="empty">${escapeHtml(a.mode === "catalogue" ? W.catalogue_sources : "No corpus sections were close enough to use.")}</p>`;
+  let checks;
+  if (a.mode === "catalogue") checks = `<p class="empty">${escapeHtml(W.catalogue_checks)}</p>`;
+  else if (a.care === "talk" || !a.verdict) checks = `<p class="empty">Not run: this question was set to ${escapeHtml(W.care[a.care].name)}.</p>`;
+  else {
+    const run = a.verdict.checks_run || [];
+    checks = `<p>${escapeHtml(W.status_text[a.verdict.status] || a.verdict.status)}</p>` +
+      (a.verdict.items || []).map(it => `<div class="src"><div>${escapeHtml(it.sentence)}</div>
+        <div class="meta">Source: “${escapeHtml(it.quote || "")}”</div>
+        <table>${run.map(k => { const v = (it.checks || {})[k];
+          return `<tr><td>${escapeHtml(W.check_labels[k] || k)}</td><td class="${v === true ? "pass" : "fail"}">${v === true ? "Passed" : v === false ? "Failed" : "Not scored (counts as not passed)"}</td></tr>`; }).join("")}</table></div>`).join("") +
+      `<p class="empty">${escapeHtml(W.passing_is_not_truth)}</p>`;
+  }
+  let rec = "";
+  if (a.care === "record" && a.state === "ready" && a.mode !== "catalogue") {
+    const ok = a.approvable_items || [];
+    rec = `<h3>${escapeHtml(W.care.record.name)}</h3><div class="approve" id="approveBox">` +
+      (ok.length ? (a.verdict.items || []).filter(it => ok.includes(it.index)).map(it =>
+          `<label class="chk"><input type="checkbox" class="pick" data-index="${it.index}"> ${escapeHtml(it.sentence)}</label>`).join("") +
+          `<button class="primary" id="approveBtn" disabled>Approve the ticked sentences</button><button class="secondary" id="rejectBtn">Set aside</button>`
+        : `<p class="empty">Nothing in this answer can be recorded: each sentence must pass every check and rest on a vouched source.</p>`) + `</div>`;
+  } else if (a.care === "record" && a.decision) {
+    rec = `<h3>${escapeHtml(W.care.record.name)}</h3><p class="empty">${a.decision === "approved" ? "Approved into the record: " + escapeHtml(a.node_id) : "Set aside. Nothing was written."}</p>`;
+  }
+  const g = a.gist ? `<h3>The gist</h3><div class="gist"><p class="empty">${escapeHtml(a.gist_heading)}</p><ul>${a.gist.sentences.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
+      <p class="rests">Rests on ${(a.gist.turns || []).length} earlier turns and ${(a.gist.nodes || []).length} record entries.</p></div>` : "";
+  const e = a.earlier_answer ? `<h3>${escapeHtml(W.earlier_heading)}</h3><p class="empty">${escapeHtml(W.earlier_note)}</p>
+      <div class="src"><div class="meta">${escapeHtml(a.earlier_answer.text)}</div></div>` : "";
+  $("#drawer").innerHTML = `<button class="close" data-close="1" aria-label="Close">×</button>
+    <h2>Information</h2><p class="empty">${escapeHtml(a.question)} · ${escapeHtml(W.care[a.care].name)}${a.group ? " · " + escapeHtml(a.group) : ""}</p>
+    <h3>Sources drawn on</h3>${srcs}
+    <h3>Checks</h3>${checks}${rec}${g}${e}
+    <h3>What the checks can't catch</h3><ul class="limits">${W.limits.map(l => `<li>${escapeHtml(l)}</li>`).join("")}</ul>`;
+  document.body.classList.add("open");
+  const picks = Array.from(document.querySelectorAll("#approveBox input.pick"));
+  if (picks.length) {
+    picks.forEach(p => p.onchange = () => { $("#approveBtn").disabled = !picks.some(x => x.checked); });
+    $("#approveBtn").onclick = () => decide(a.answer_id, "approve", picks.filter(x => x.checked).map(x => Number(x.dataset.index)));
+  }
+  if ($("#rejectBtn")) $("#rejectBtn").onclick = () => decide(a.answer_id, "reject");
+}
+async function decide(id, decision, items) {
+  const body = { decision: decision };
+  if (items) body.items = items;
+  const r = await api("/api/draft/" + id + "/decide", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const box = $("#approveBox");
+  if (!r.ok) { box.innerHTML = `<p class="err">${escapeHtml(r.body.error || "The request failed.")}</p>`; return; }
+  box.innerHTML = r.body.status === "certified" ? `<p>Approved into the record: ${escapeHtml(r.body.node_id)}</p>`
+    : r.body.status === "rejected" ? `<p class="empty">Set aside. Nothing was written.</p>` : `<p class="err">Result: ${escapeHtml(r.body.status)}</p>`;
+}
+function closeInfo() { document.body.classList.remove("open"); }
+
+// History: every conversation in the service's log, newest first.
+async function showHistory() {
+  const r = await api("/api/history");
+  const list = (r.body.conversations || []);
+  $("#drawer").innerHTML = `<button class="close" data-close="1" aria-label="Close">×</button>
+    <h2>History</h2><p class="empty">Every conversation is kept. Clearing the screen never removes anything from here.</p>
+    ${list.length ? list.map(c => `<button class="conv ${c.conversation_id === current ? "current" : ""}" data-conv="${escapeHtml(c.conversation_id)}">
+        <div>${escapeHtml(c.first_question)}</div>
+        <div class="meta">${escapeHtml(when(c.started))} · ${c.questions} question${c.questions > 1 ? "s" : ""}${c.conversation_id === current ? " · this window" : ""}</div></button>`).join("")
+      : `<p class="empty">Nothing yet. Ask a question and it will appear here.</p>`}`;
+  document.body.classList.add("open");
+}
+async function showConversation(id) {
+  const r = await api("/api/conversation/" + encodeURIComponent(id));
+  if (!r.ok) return;
+  const turns = r.body.turns.filter(t => t.kind === "turn");
+  $("#drawer").innerHTML = `<button class="close" data-close="1" aria-label="Close">×</button>
+    <button class="back" data-back="1">← History</button>
+    <h2>Conversation</h2><p class="empty">Started ${escapeHtml(when(turns.length ? turns[0].created_at : ""))}</p>
+    <button class="primary small" data-resume="${escapeHtml(id)}">Continue this conversation</button>
+    <h3>Turns</h3>
+    ${turns.map(t => { const rec = t.record || {}, said = (rec.answer || []).filter(Boolean).join(" ");
+      return `<div class="turn"><div class="who">You · ${escapeHtml(when(t.created_at))} · ${escapeHtml((W.care[rec.care] || {}).name || rec.care)}</div>${escapeHtml(rec.question)}
+        <button class="copy" data-copy="${escapeHtml(rec.question)}">Copy</button></div>
+      <div class="turn"><div class="who">Reflecting</div>${escapeHtml(said || rec.error || "")}
+        <button class="copy" data-copy="${escapeHtml(said)}">Copy</button></div>`; }).join("")}`;
+}
+// Carry on a past conversation: its turns are shown from the log, with the dials the log kept.
+async function resume(id) {
+  const r = await api("/api/conversation/" + encodeURIComponent(id));
+  if (!r.ok) return;
+  setCurrent(id); welcome();
+  for (const t of r.body.turns.filter(x => x.kind === "turn")) {
+    const rec = t.record || {};
+    showUser(rec.question);
+    const said = (rec.answer || []).filter(Boolean);
+    add("bot", said.map(x => `<p>${escapeHtml(x)}</p>`).join("") + `<p class="note">From the log.</p>` +
+      `<div class="dash">${gauge("familiarity", rec.familiarity)}${gauge("source_trust", rec.source_trust)}${gear(rec.care)}</div>`);
+  }
+  closeInfo();
+}
+
+function welcome() {
+  $("#log").innerHTML = "";
+  add("bot", `<p>Ask anything. The panel sets how far each question goes: <strong>${escapeHtml(W.care.talk.name)}</strong> for conversation, <strong>${escapeHtml(W.care.careful.name)}</strong> to run the checks, <strong>${escapeHtml(W.care.record.name)}</strong> when you may want to keep the answer.</p>`);
+}
+
+// Copy, Information, History and the drawer's buttons, by delegation.
+function onClick(e) {
+  const c = e.target.closest(".copy");
+  if (c) {
+    const text = c.dataset.copy || "";
+    const done = () => { c.textContent = "Copied"; setTimeout(() => c.textContent = "Copy", 1200); };
+    const fallback = () => { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); done(); } catch (err) {} t.remove(); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    return;
+  }
+  const i = e.target.closest("[data-info]"); if (i) { openInfo(i.dataset.info); return; }
+  if (e.target.closest("[data-close]")) { closeInfo(); return; }
+  if (e.target.closest("[data-back]")) { showHistory(); return; }
+  const v = e.target.closest("[data-conv]"); if (v) { showConversation(v.dataset.conv); return; }
+  const m = e.target.closest("[data-resume]"); if (m) { resume(m.dataset.resume); return; }
+}
+document.addEventListener("click", onClick);
+
+function setHelp(show) {
+  $("#helpbox").style.display = show ? "" : "none";
+  $("#helpIcon").style.display = show ? "none" : "inline-block";
+  try { localStorage.setItem("reflecting_help", show ? "show" : "hide"); } catch (e) {}
+}
+
+async function init() {
+  W = (await api("/api/wording")).body;
+  $("#mode").textContent = W.mode === "live" ? "LIVE record" : "Scratch record";
+  if (W.mode === "live") $("#mode").classList.add("live");
+  $("#depth").innerHTML = W.care_levels.map(k => `<button data-d="${k}">${escapeHtml(W.care[k].name)}</button>`).join("");
+  document.querySelectorAll("#depth button").forEach(b => b.onclick = () => setCare(b.dataset.d));
+  setCare("talk");
+  $("#group").innerHTML = `<option value="">All topics</option>` + W.groups.map(g => `<option>${escapeHtml(g)}</option>`).join("");
+  if (!W.web_enabled) { $("#web").disabled = true; $("#webLabel").classList.add("off"); $("#webLabel").lastChild.textContent = " Web (switched off for now)"; }
+  $("#send").onclick = send;
+  $("#q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+  $("#drawerbg").onclick = closeInfo;
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeInfo(); });
+  $("#histBtn").onclick = showHistory;
+  $("#newBtn").onclick = () => window.open(location.href.split("#")[0] + "#new", "_blank");
+  let armed = null;
+  $("#clearBtn").onclick = () => {
+    const b = $("#clearBtn");
+    if (!armed) { b.textContent = "Sure?"; b.classList.add("warn");
+      armed = setTimeout(() => { b.textContent = "Clear"; b.classList.remove("warn"); armed = null; }, 3000); return; }
+    clearTimeout(armed); armed = null; b.textContent = "Clear"; b.classList.remove("warn");
+    $("#log").innerHTML = "";
+    add("bot", `<p>Screen cleared. The conversation log still keeps everything said; open History to read it.</p>`);
+  };
+  $("#hideHelp").onclick = () => setHelp(false);
+  $("#helpIcon").onclick = () => setHelp(true);
+  let help = "show";
+  try { help = localStorage.getItem("reflecting_help") || "show"; } catch (e) {}
+  setHelp(help !== "hide");
+  // A window opened by New conversation starts fresh; otherwise carry on this window's conversation, if any.
+  if (location.hash === "#new") { history.replaceState(null, "", location.href.split("#")[0]); setCurrent(null); welcome(); return; }
+  let id = null;
+  try { id = sessionStorage.getItem("reflecting_current") || null; } catch (e) {}
+  if (id) resume(id); else { setCurrent(null); welcome(); }
+}
+init();
+</script>
+</body>
+</html>

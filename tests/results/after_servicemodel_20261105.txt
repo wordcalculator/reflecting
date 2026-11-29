@@ -1,0 +1,56 @@
+PASS U1a empty question -> 400
+PASS U1b unknown stage -> 400
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 20149.10it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 17087.78it/s]
+PASS U2 good draft from a reviewed source is certifiable and approvable
+PASS U3 the gate reports all six checks, including key terms, and every item carries exactly those checks
+PASS U4 each item carries its source's trust and a relevance number
+PASS U5 reject -> 200 and nothing written
+PASS U6 deciding the same draft again -> 409
+PASS U7 approve -> certified and exactly one new row
+PASS U8 approving twice -> 409 and no second row
+PASS U9 gate passes but the source is not cleared -> certifiable, not approvable
+PASS U10 forged approve with an uncleared source -> 409 and nothing written
+PASS U11 the uncleared draft can still be rejected
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 19478.04it/s]
+PASS U12 planted-number draft is refused and cannot be approved
+PASS U13 forged approve on a refused draft -> 409 and nothing written
+PASS U14 a refused draft can still be rejected
+PASS U15 an Ask with a group keeps the group
+PASS U16 a group on the Reference stage -> 400
+PASS U17 a second question while one is running -> 429
+PASS U18 unknown draft -> 404
+PASS U19 records list the one certified entry and it verifies
+PASS U22 a mixed draft: both pass the gate, only the reviewed one is approvable
+PASS U23 approving the uncleared sentence -> 409 and nothing written
+PASS U24 approving both, one uncleared -> 409 and nothing written
+PASS U25 an empty or malformed selection -> 400
+PASS U26 an unknown sentence number -> 400
+PASS U27 approving only the cleared sentence certifies just that sentence, one new row
+PASS U28 the record keeps the selection: sentence 0 approved, sentence 1 left out
+PASS U29 the draft cannot be approved again
+PASS U30 selecting a sentence the gate refused -> 409 and nothing written
+PASS U31 records now hold two certified entries, both intact
+PASS U20 index page is served
+PASS U21 live reflecting.db md5 unchanged
+
+32 of 32 assertions passed
+=== explore ===
+PASS E1 info lists the stages Drafts and Reference, the four groups, and no old collection
+PASS E2 Ask refuses an old collection name -> 400
+PASS E3 empty question -> 400
+PASS E4 unknown stage -> 400
+PASS E5 all meaning results kept, keyword-only capped at 10 by most terms matched
+PASS E6 Explore still answers while an Ask is running
+PASS E7 an empty scope is reported on screen, not widened
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 18393.72it/s]
+PASS E8 Drafts: repulsor question finds the glossary first, labelled reviewed (vetted Oct 29), group Foundation
+PASS E9 Reference: sections carry pending_review trust and a document type
+PASS E10 group filter: every section is in Foundation, glossary still first
+PASS E11 group filter: every section is in Fields And Traditions and none is from the glossary
+PASS E12 the groups offered are exactly the groups stored in pilot_drafts
+PASS E13 unknown group -> 400
+PASS E14 a group on the Reference stage -> 400
+PASS E15 live reflecting.db md5 unchanged
+
+15 of 15 assertions passed

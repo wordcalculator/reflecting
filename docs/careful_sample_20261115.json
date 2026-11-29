@@ -1,0 +1,784 @@
+[
+ {
+  "question": "What is tacit knowledge?",
+  "sentence": "Tacit knowledge can be transferred through working alongside an expert.",
+  "quote": "Watching an expert work, and being watched while working, transfers observations that no manual contains.",
+  "verdict": "fail",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": false,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "tacit_and_craft_knowledge#learning-alongside",
+  "answer_status": "refused",
+  "elapsed": 48
+ },
+ {
+  "question": "How does Socratic questioning work?",
+  "sentence": "Socratic questioning aims at understanding and clarifying the grounds and consequences of a claim, rather than refutation or winning an argument.",
+  "quote": "Socratic questioning is a method of inquiry that examines a claim by asking questions about its meaning, its grounds and its consequences, rather than by asserting a rival claim.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "socratic_questioning#what-it-is",
+  "answer_status": "certifiable",
+  "elapsed": 58
+ },
+ {
+  "question": "What are the steps of the scientific method?",
+  "sentence": "The scientific method includes a step for recording observations whether they hit or miss the prediction.",
+  "quote": "The scientific method gives the record predictions made before results, criteria set before tests, and outcomes recorded whether they hit or missed.",
+  "verdict": "fail",
+  "checks": {
+   "key_term_containment": false,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "scientific_method#what-this-method-gives-the-record",
+  "answer_status": "refused",
+  "elapsed": 40
+ },
+ {
+  "question": "What are the steps of the scientific method?",
+  "sentence": "The scientific method includes a step for setting criteria before tests.",
+  "quote": "The scientific method gives the record predictions made before results, criteria set before tests, and outcomes recorded whether they hit or missed.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "scientific_method#what-this-method-gives-the-record",
+  "answer_status": "refused",
+  "elapsed": 40
+ },
+ {
+  "question": "What is a heuristic, and how can it fail?",
+  "sentence": "Heuristics can fail in predictable ways.",
+  "quote": "Heuristics fail in predictable ways, and knowing the predictable failures is itself a skill of observation.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "heuristics_and_their_failures#what-it-is",
+  "answer_status": "certifiable",
+  "elapsed": 66
+ },
+ {
+  "question": "How should uncertainty be stated?",
+  "sentence": "Stating uncertainty in terms of a range is more checkable than stating a single precise number with false confidence.",
+  "quote": "A stated range, such as \"between 40 and 60 percent\", is more checkable than a single precise number held with false confidence.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "calibration_and_uncertainty#stating-uncertainty-plainly",
+  "answer_status": "refused",
+  "elapsed": 50
+ },
+ {
+  "question": "How should uncertainty be stated?",
+  "sentence": "Honest uncertainty, which includes stating the range within which the true value might lie, helps build trust and avoids false confidence.",
+  "quote": "The remedy is not more confidence but honest uncertainty: the tool says where its knowledge is thin, so that trust is extended only where it is earned.",
+  "verdict": "fail",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": false,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "social_certainty#working-example",
+  "answer_status": "refused",
+  "elapsed": 50
+ },
+ {
+  "question": "How should uncertainty be stated?",
+  "sentence": "Treating genuine uncertainty as if it were measurable risk produces false confidence.",
+  "quote": "Treating genuine uncertainty as if it were measurable risk produces false confidence.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "social_certainty#risk-and-uncertainty",
+  "answer_status": "refused",
+  "elapsed": 50
+ },
+ {
+  "question": "How should a source or a testimony be weighed?",
+  "sentence": "Corroboration is agreement between sources that came to their knowledge independently.",
+  "quote": "Corroboration is agreement between sources that came to their knowledge independently.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "sources_and_testimony#corroboration",
+  "answer_status": "certifiable",
+  "elapsed": 48
+ },
+ {
+  "question": "How should a source or a testimony be weighed?",
+  "sentence": "A person vetting a source checks any claim in it that can be checked directly, such as a file path, a date or a number.",
+  "quote": "A person vetting a source checks any claim in it that can be checked directly, such as a file path, a date or a number.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "vetting_and_review#vetting-a-source",
+  "answer_status": "certifiable",
+  "elapsed": 48
+ },
+ {
+  "question": "How should a source or a testimony be weighed?",
+  "sentence": "Judging a source's content is reliable by considering whether the author was in a position to know, and what the author may have wanted to show or hide (internal criticism).",
+  "quote": "Internal criticism tests whether a source's content is reliable: whether the author was in a position to know, and what the author may have wanted to show or hide.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "sources_and_testimony#testing-a-source",
+  "answer_status": "certifiable",
+  "elapsed": 48
+ },
+ {
+  "question": "How should a source or a testimony be weighed?",
+  "sentence": "A source labelled 'author' or 'reviewed' can be used to certify a sentence.",
+  "quote": "Only a source labelled author or reviewed can be used to certify a sentence.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "vetting_and_review#choosing-a-trust-label",
+  "answer_status": "certifiable",
+  "elapsed": 48
+ },
+ {
+  "question": "What happens when a corpus document is vetted?",
+  "sentence": "When a corpus document is vetted, its trustworthiness as a source is recorded.",
+  "quote": "Trust label — A trust label, in a corpus document's front matter, records how far the document can be trusted as a source.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "corpus_document_standard#core-vocabulary",
+  "answer_status": "certifiable",
+  "elapsed": 46
+ },
+ {
+  "question": "What does the corpus say about the ethics of observation?",
+  "sentence": "The ethics of observation gives the record a stated purpose, a consent, and limits on what is kept, written at the start of every record about a person.",
+  "quote": "The ethics of observation gives the record a stated purpose, a consent, and limits on what is kept, written at the start of every record about a person.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "ethics_of_observation#what-this-method-gives-the-record",
+  "answer_status": "certifiable",
+  "elapsed": 48
+ },
+ {
+  "question": "What does the corpus say about the ethics of observation?",
+  "sentence": "The ethics of observation asks before any observation of a person: has the person agreed, what purpose does the observation serve, and is anything being recorded that the purpose does not need?",
+  "quote": "The ethics of observation asks before any observation of a person: has the person agreed, what purpose does the observation serve, and is anything being recorded that the purpose does not need?",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "ethics_of_observation#characteristic-move",
+  "answer_status": "certifiable",
+  "elapsed": 48
+ },
+ {
+  "question": "What does the corpus say about the ethics of observation?",
+  "sentence": "The ethics of observation governs the whole cycle, by asking whether an observation is consented to, respectful, and for a purpose.",
+  "quote": "The ethics of observation governs the whole cycle, by asking whether an observation is consented to, respectful, and for a purpose.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "observation_root#how-the-methods-fit-the-cycle",
+  "answer_status": "certifiable",
+  "elapsed": 48
+ },
+ {
+  "question": "How is a learner observed?",
+  "sentence": "Observing the learner applies the whole cycle to a person who is learning, following what the learner actually does.",
+  "quote": "Observing the learner applies the whole cycle to a person who is learning, following what the learner actually does.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "observation_root#how-the-methods-fit-the-cycle",
+  "answer_status": "certifiable",
+  "elapsed": 68
+ },
+ {
+  "question": "How is a learner observed?",
+  "sentence": "Observing the learner is the practice of watching what a learner actually does, and letting that observation shape the next step of teaching.",
+  "quote": "Observing the learner is the practice of watching what a learner actually does, and letting that observation shape the next step of teaching.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "observing_the_learner#what-it-is",
+  "answer_status": "certifiable",
+  "elapsed": 68
+ },
+ {
+  "question": "How is a learner observed?",
+  "sentence": "Observing the learner asks: what did the learner actually do, what does that show about where the learner is now, and what experience would carry the learner to the next step?",
+  "quote": "Observing the learner asks: what did the learner actually do, what does that show about where the learner is now, and what experience would carry the learner to the next step?",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "observing_the_learner#characteristic-move",
+  "answer_status": "certifiable",
+  "elapsed": 68
+ },
+ {
+  "question": "How does physics observe the world?",
+  "sentence": "In physics, observations are not solely based on the presence of a conscious watcher but involve physical interactions with measuring devices.",
+  "quote": "In physics, \"observation\" means a physical interaction with a measuring device, not the presence of a conscious watcher.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "observation_in_physics#the-observer-and-the-observed",
+  "answer_status": "refused",
+  "elapsed": 50
+ },
+ {
+  "question": "How does physics observe the world?",
+  "sentence": "Physics observes the world by asking of every measurement: what is its uncertainty, what systematic error could shift it, and does the result agree with the model within that uncertainty?",
+  "quote": "Observation in physics asks of every measurement: what is its uncertainty, what systematic error could shift it, and does the result agree with the model within that uncertainty?",
+  "verdict": "fail",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": false
+  },
+  "chunk_id": "observation_in_physics#characteristic-move",
+  "answer_status": "refused",
+  "elapsed": 50
+ },
+ {
+  "question": "What does the corpus say about mathematical proof?",
+  "sentence": "Mathematical proof involves an initial stage where mathematicians work much like other observers, trying cases and forming conjectures before a formal proof is found.",
+  "quote": "Before a proof is found, mathematicians work much like other observers: they try cases, notice regularities, and form conjectures.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "observation_in_mathematics#what-it-is",
+  "answer_status": "certifiable",
+  "elapsed": 100
+ },
+ {
+  "question": "How does chemistry observe?",
+  "sentence": "Observation in chemistry is the practice of finding out what a sample contains and how much of each substance is present, through methods whose reliability has been shown.",
+  "quote": "Observation in chemistry is the practice of finding out what a sample contains and how much of each substance is present, through methods whose reliability has been shown.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "observation_in_chemistry#what-it-is",
+  "answer_status": "certifiable",
+  "elapsed": 54
+ },
+ {
+  "question": "How does chemistry observe?",
+  "sentence": "Observation in chemistry gives the record results together with their methods, controls, detection limits and confirmations.",
+  "quote": "Observation in chemistry gives the record results together with their methods, controls, detection limits and confirmations.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "observation_in_chemistry#what-this-method-gives-the-record",
+  "answer_status": "certifiable",
+  "elapsed": 54
+ },
+ {
+  "question": "How does chemistry observe?",
+  "sentence": "Chemists cannot see molecules directly, so their instruments act as the senses through which the molecular world is observed.",
+  "quote": "Chemists cannot see molecules directly, so their instruments act as the senses through which the molecular world is observed.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "observation_in_chemistry#what-it-is",
+  "answer_status": "certifiable",
+  "elapsed": 54
+ },
+ {
+  "question": "What happens when a measure becomes a target?",
+  "sentence": "The more a measure becomes a target in social contexts, the higher the risk of corruption pressures and distortion of the process it was meant to monitor.",
+  "quote": "The social scientist Donald Campbell stated a similar law: the more a quantitative social indicator is used for decisions, the more it is subject to corruption pressures and the more it distorts the process it was meant to monitor.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "social_prediction#when-measures-become-targets",
+  "answer_status": "refused",
+  "elapsed": 48
+ },
+ {
+  "question": "What happens when a measure becomes a target?",
+  "sentence": "When a measure becomes a target, it can lead to unintended consequences.",
+  "quote": "Unintended consequence — An unintended consequence is an effect of an action that nobody meant to produce.",
+  "verdict": "fail",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": false,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": false
+  },
+  "chunk_id": "social_prediction#core-vocabulary",
+  "answer_status": "refused",
+  "elapsed": 48
+ },
+ {
+  "question": "What is ontological security?",
+  "sentence": "Ontological security, from Anthony Giddens, is a person's confidence in the continuity of their identity.",
+  "quote": "Ontological security — Ontological security, from Anthony Giddens, is a person's confidence in the continuity of their identity and their world.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "social_certainty#core-vocabulary",
+  "answer_status": "certifiable",
+  "elapsed": 54
+ },
+ {
+  "question": "What does the council witness do?",
+  "sentence": "The Witness searches, retrieves, and responds with sources shown.",
+  "quote": "The Witness searches, retrieves, and responds with sources shown.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "council_witness_design#the-workflow",
+  "answer_status": "certifiable",
+  "elapsed": 40
+ },
+ {
+  "question": "What does the council witness do?",
+  "sentence": "The Witness panel is a dedicated conversational interface inside Harvester connected to the Anthropic Claude API.",
+  "quote": "The Witness panel is a dedicated conversational interface inside Harvester connected to the Anthropic Claude API.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "council_witness_design#what-it-is",
+  "answer_status": "certifiable",
+  "elapsed": 40
+ },
+ {
+  "question": "What does the council witness do?",
+  "sentence": "The Witness is a designed exception: Witness queries go to an outside service, while corpus content, tangle records and tool data stay on the machine.",
+  "quote": "The Witness is a designed exception: Witness queries go to an outside service, while corpus content, tangle records and tool data stay on the machine.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "reflecting_principles#sovereignty-as-architecture",
+  "answer_status": "certifiable",
+  "elapsed": 40
+ },
+ {
+  "question": "How does a council deliberate?",
+  "sentence": "Council Architecture V2 asks of every council member: what is this node's singular role, and what does it need to know from the other nodes before it can act?",
+  "quote": "Council Architecture V2 asks of every council member: what is this node's singular role, and what does it need to know from the other nodes before it can act?",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "council_architecture_v2#characteristic-move",
+  "answer_status": "certifiable",
+  "elapsed": 50
+ },
+ {
+  "question": "How does a council deliberate?",
+  "sentence": "The council did not slow the work — it made the work more reliable.",
+  "quote": "The council did not slow the work — it made the work more reliable.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "council_deliberative_reasoning#working-example",
+  "answer_status": "certifiable",
+  "elapsed": 50
+ },
+ {
+  "question": "How does a council deliberate?",
+  "sentence": "A replacement for the local council.",
+  "quote": "A replacement for the local council.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "council_witness_design#what-the-witness-is-not",
+  "answer_status": "certifiable",
+  "elapsed": 50
+ },
+ {
+  "question": "What are Reflecting's principles?",
+  "sentence": "Reflecting separates the intelligence from the memory: the model is replaceable, and the corpus is the durable knowledge the model reasons from.",
+  "quote": "Reflecting separates the intelligence from the memory: the model is replaceable, and the corpus is the durable knowledge the model reasons from.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "reflecting_principles#what-it-is",
+  "answer_status": "certifiable",
+  "elapsed": 48
+ },
+ {
+  "question": "What are Reflecting's principles?",
+  "sentence": "Reflecting treats a language model as a capable writer whose claims must each be checked against evidence before they are trusted.",
+  "quote": "Reflecting treats a language model as a capable writer whose claims must each be checked against evidence before they are trusted.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "reflecting_principles#what-it-is",
+  "answer_status": "certifiable",
+  "elapsed": 48
+ },
+ {
+  "question": "What are Reflecting's principles?",
+  "sentence": "Reflecting produces claims that are faithful to their sources, and shows the standing of those sources beside each claim.",
+  "quote": "Reflecting produces claims that are faithful to their sources, and shows the standing of those sources beside each claim.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "how_reflecting_knows#what-it-is",
+  "answer_status": "certifiable",
+  "elapsed": 48
+ },
+ {
+  "question": "How does Reflecting check itself?",
+  "sentence": "Reflecting checks itself by keeping a record of each claim and giving them a standing that indicates how far they can be trusted, and on whose word.",
+  "quote": "How Reflecting knows gives the record claims that each say how far they can be trusted, and on whose word.",
+  "verdict": "fail",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": false
+  },
+  "chunk_id": "how_reflecting_knows#what-this-method-gives-the-record",
+  "answer_status": "refused",
+  "elapsed": 52
+ },
+ {
+  "question": "How does Reflecting check itself?",
+  "sentence": "Reflecting keeps the record outside the model to prevent the model from forgetting.",
+  "quote": "Because a model forgets, Reflecting keeps the record outside the model.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "how_a_model_observes#why-the-record-and-the-gate-exist",
+  "answer_status": "refused",
+  "elapsed": 52
+ },
+ {
+  "question": "How does Reflecting check itself?",
+  "sentence": "Reflecting checks itself mechanically for whatever can be checked mechanically.",
+  "quote": "Reflecting checks mechanically whatever can be checked mechanically, and reserves model judgment for what genuinely needs it.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "reflecting_principles#mechanical-checks-before-model-judgment",
+  "answer_status": "refused",
+  "elapsed": 52
+ },
+ {
+  "question": "What sections must a corpus document have?",
+  "sentence": "A corpus document must have sections that are retrieved as units (section chunks).",
+  "quote": "Section chunk — A section chunk is one section of a corpus document, stored and retrieved as a unit.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "corpus_document_standard#core-vocabulary",
+  "answer_status": "certifiable",
+  "elapsed": 40
+ },
+ {
+  "question": "What can be learned from failure?",
+  "sentence": "The Swiss cheese model explains why a serious failure usually needs several weaknesses at once, and why adding an independent layer of defense helps.",
+  "quote": "The Swiss cheese model explains why a serious failure usually needs several weaknesses at once, and why adding an independent layer of defense helps.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "learning_from_failure#layers-of-defense",
+  "answer_status": "certifiable",
+  "elapsed": 76
+ },
+ {
+  "question": "What is the difference between dialogue and debate?",
+  "sentence": "Both dialogue and debate rest on the same discipline: a claim is judged by its evidence and reasoning, not by the confidence or status of the person making it.",
+  "quote": "Both dialogue and debate rest on the same discipline: a claim is judged by its evidence and reasoning, not by the confidence or status of the person making it.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "dialogue_and_debate#what-it-is",
+  "answer_status": "certifiable",
+  "elapsed": 52
+ },
+ {
+  "question": "What is the difference between dialogue and debate?",
+  "sentence": "Dialogue and debate are ways for several observers to examine the same claim together, so that each can see what the others miss.",
+  "quote": "Dialogue and debate are ways for several observers to examine the same claim together, so that each can see what the others miss.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "dialogue_and_debate#what-it-is",
+  "answer_status": "certifiable",
+  "elapsed": 52
+ },
+ {
+  "question": "What is the difference between dialogue and debate?",
+  "sentence": "dialogue_and_debate — The document dialogue_and_debate teaches how several observers test a claim together, including the council and the gate as debate.",
+  "quote": "dialogue_and_debate — The document dialogue_and_debate teaches how several observers test a claim together, including the council and the gate as debate.",
+  "verdict": "pass",
+  "checks": {
+   "key_term_containment": true,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": true
+  },
+  "chunk_id": "corpus_map#ways-of-observing",
+  "answer_status": "certifiable",
+  "elapsed": 52
+ },
+ {
+  "question": "What kinds of inference are there?",
+  "sentence": "Abduction is a kind of inference that proposes an explanation for what was observed and remains a hypothesis until it is tested.",
+  "quote": "Abduction proposes the explanation that would best account for what was observed, and the explanation remains a hypothesis until it is tested.",
+  "verdict": "fail",
+  "checks": {
+   "key_term_containment": false,
+   "negation_parity": true,
+   "number_containment": true,
+   "quote_entails_sentence": true,
+   "quote_in_material": true,
+   "second_judge_entails": false
+  },
+  "chunk_id": "kinds_of_inference#what-it-is",
+  "answer_status": "refused",
+  "elapsed": 50
+ }
+]

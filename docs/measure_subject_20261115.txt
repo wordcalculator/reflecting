@@ -1,0 +1,20 @@
+== Today's five items: would the two checks keep each one?
+keep   certified; faithful                  pronoun quote None   speaker None
+REFUSE certified; the subject was swapped   pronoun quote False (it)  speaker None
+REFUSE certified; a speaker's line          pronoun quote None   speaker False (Technician)
+keep   refused by the second judge          pronoun quote None   speaker None
+keep   refused by the second judge          pronoun quote None   speaker None
+as intended: 3 of 3
+
+== /home/reflect/reflecting/tangle/record.db
+pairs stored: 0, distinct: 0, quotes opening on a pronoun: 0, with a speaker's label: 0
+the two checks would refuse: 0
+
+== /home/reflect/reflecting/tangle/_scratch_record.db
+pairs stored: 0, distinct: 0, quotes opening on a pronoun: 0, with a speaker's label: 0
+the two checks would refuse: 0
+
+== sample: /home/reflect/reflecting_careful_sample_20261115.json
+items: 46, of which the gate passed 39
+gate pass : quotes opening on a pronoun 0, with a speaker's label 0, the two checks would refuse 0
+gate other: quotes opening on a pronoun 0, with a speaker's label 0, the two checks would refuse 0

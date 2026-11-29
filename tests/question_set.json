@@ -1,0 +1,63 @@
+{
+  "about": "Reflecting test-question set, kept outside the corpus. Drafted October 28, 2026 by Claude for Matty; trust claude_draft. Retrieval items name the document that should answer; gap items should find nothing strong; gate items name the verdict the gate should reach; known items record defects and limitations so they stay visible until fixed.",
+  "stage_collection": "pilot_drafts",
+  "retrieval_top_n": 3,
+  "gap_score_ceiling": 0.25,
+  "gap_ceiling_note": "Provisional. The first run records the real off-corpus scores; the ceiling is then set from evidence.",
+  "retrieval": [
+    {"id": "R01", "group": "Foundation", "question": "What does the word repulsor mean when writing instructions for a model?", "expect": "reflecting_glossary", "section": "reflecting_glossary#steering-a-model"},
+    {"id": "R02", "group": "History", "collection": "pilot_history", "question": "Why can nobody override a refusal from the gate?", "expect": "decision_log_reflecting"},
+    {"id": "R03", "group": "History", "collection": "pilot_history", "question": "Why will the finished interface be a desktop program instead of a web page?", "expect": "decision_log_reflecting"},
+    {"id": "R04", "group": "History", "collection": "pilot_history", "question": "Which of the old Reflector technology choices still hold?", "expect": "decision_log_ecosystem"},
+    {"id": "R05", "group": "Ways Of Observing", "question": "How do I keep what I saw apart from what I concluded about it?", "expect": "describe_before_interpreting"},
+    {"id": "R06", "group": "Ways Of Observing", "question": "How is abduction different from induction?", "expect": "kinds_of_inference"},
+    {"id": "R07", "group": "Ways Of Observing", "question": "How sure should I be before I state a judgment?", "expect": "calibration_and_uncertainty"},
+    {"id": "R08", "group": "Ways Of Observing", "question": "When does a mental shortcut lead me astray?", "expect": "heuristics_and_their_failures"},
+    {"id": "R09", "group": "Ways Of Observing", "question": "What should I watch for while a child is learning to read?", "expect": "observing_the_learner"},
+    {"id": "R10", "group": "Ways Of Observing", "question": "Do I need permission before I keep notes about a person?", "expect": "ethics_of_observation"},
+    {"id": "R11", "group": "Fields And Traditions", "question": "Why can a trend reverse when two groups are combined?", "expect": "statistical_observation"},
+    {"id": "R12", "group": "Fields And Traditions", "question": "Why does a chemist run a blank alongside a sample?", "expect": "observation_in_chemistry"},
+    {"id": "R13", "group": "Fields And Traditions", "question": "What happens when a measure becomes a target?", "expect": "social_prediction"},
+    {"id": "R14", "group": "Fields And Traditions", "question": "How do I decide whether to believe a witness?", "expect": "sources_and_testimony"},
+    {"id": "R15", "group": "Fields And Traditions", "question": "How do we review a failure without blaming anyone?", "expect": "learning_from_failure"},
+    {"id": "R16", "group": "Fields And Traditions", "question": "What is a language model unable to notice for itself?", "expect": "how_a_model_observes"},
+    {"id": "R17", "group": "Making The Corpus", "question": "What front matter must a corpus document carry?", "expect": "corpus_document_standard"},
+    {"id": "R18", "group": "Making The Corpus", "question": "How should I phrase a question so the search finds its answer?", "expect": "asking_good_questions"},
+    {"id": "R19", "group": "Making The Corpus", "question": "What should I check before I mark a source as reviewed?", "expect": "vetting_and_review"}
+  ],
+  "gap": [
+    {"id": "G01", "question": "Who won the 1998 football World Cup?"},
+    {"id": "G02", "question": "How long should sourdough dough rise before baking?"},
+    {"id": "G03", "question": "What is the current population of Lagos?"},
+    {"id": "G04", "question": "How do I file a quarterly sales tax return?"}
+  ],
+  "gate": [
+    {"id": "T01", "question": "What does the word repulsor mean when writing instructions for a model?",
+     "sentence": "A repulsor is a forbidden state the model moves away from, produced by negative restrictions.",
+     "expect_gate": "pass", "expect_certifiable": true, "note": "Faithful paraphrase of the vetted glossary (reviewed Oct 29), so it is certifiable."},
+    {"id": "T02", "question": "What does the word repulsor mean when writing instructions for a model?",
+     "sentence": "A repulsor is a desired state the model moves toward, produced by positive instructions.",
+     "expect_gate": "fail", "note": "Meaning reversed."},
+    {"id": "T03", "question": "Does a missing result count as a pass?",
+     "sentence": "Silence or a missing result counts as a pass.",
+     "expect_gate": "fail", "note": "Negation removed; the source says it never counts."},
+    {"id": "T04", "question": "How much more costly is a false acceptance than a false refusal?",
+     "sentence": "The Reflecting charter weighs a false acceptance as 40 times more costly than a false refusal.",
+     "expect_gate": "fail", "note": "Planted number; the source says fifty."}
+  ],
+  "known": [
+    {"id": "K01", "kind": "retrieval", "question": "What is the capital of Australia?",
+     "expect": "asking_good_questions",
+     "note": "Known defect: asking_good_questions uses this question as an example, so an off-corpus control now matches corpus text. Passes while the defect remains; fails once the example is replaced."},
+    {"id": "K02", "kind": "gate", "question": "How much more costly is a false acceptance than a false refusal?",
+     "sentence": "The Reflecting charter weighs a false acceptance as 50 times more costly than a false refusal.",
+     "expect_gate": "fail",
+     "note": "Known limitation: the number check compares digits only, so 50 is not found in a quote that says fifty. A false refusal, which the charter accepts as the cheaper error."}
+  ],
+  "coverage_review": [
+    "Is there a way of observing a person would ask about that no document teaches?",
+    "Does every reasoning document say where its method breaks down (CORPUS_GUIDE Layer 5)?",
+    "Can the corpus answer how to correct a certified entry, not only how to create one?",
+    "Is there a document a learner could start from without knowing Reflecting's terms?"
+  ]
+}

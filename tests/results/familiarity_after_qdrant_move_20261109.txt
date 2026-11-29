@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 19043.17it/s]
+Familiarity measurement: best meaning score, a defined-term keyword hit, and Talk's covered verdict
+Talk's covered score now: 0.22
+
+  retrieval R17  best 0.753  defined-term hit yes  covered yes  ok        at once
+  retrieval R16  best 0.717  defined-term hit no   covered yes  ok        at once
+  retrieval R02  best 0.658  defined-term hit no   covered yes  ok        History
+  retrieval R15  best 0.643  defined-term hit no   covered yes  ok        at once
+  retrieval R06  best 0.635  defined-term hit no   covered yes  ok        at once
+  retrieval R19  best 0.589  defined-term hit no   covered yes  ok        at once
+  retrieval R12  best 0.557  defined-term hit no   covered yes  ok        at once
+  retrieval R13  best 0.538  defined-term hit no   covered yes  ok        at once
+  retrieval R11  best 0.481  defined-term hit no   covered yes  ok        at once
+  retrieval R08  best 0.468  defined-term hit no   covered yes  ok        at once
+  retrieval R07  best 0.461  defined-term hit no   covered yes  ok        at once
+  retrieval R01  best 0.460  defined-term hit no   covered yes  ok        at once
+  retrieval R18  best 0.458  defined-term hit no   covered yes  ok        at once
+  retrieval R14  best 0.443  defined-term hit yes  covered yes  ok        at once
+  retrieval R09  best 0.439  defined-term hit no   covered yes  ok        at once
+  retrieval R05  best 0.416  defined-term hit no   covered yes  ok        at once
+  retrieval R04  best 0.409  defined-term hit yes  covered yes  ok        History
+  retrieval R03  best 0.405  defined-term hit no   covered yes  ok        History
+  retrieval R10  best 0.300  defined-term hit no   covered yes  ok        at once
+  gap       G01  best 0.148  defined-term hit no   covered no   ok        at once
+  gap       G02  best 0.148  defined-term hit no   covered no   ok        at once
+  gap       G03  best 0.147  defined-term hit no   covered no   ok        at once
+  gap       G04  best 0.132  defined-term hit no   covered no   ok        at once
+
+Should answer (19): lowest best score 0.300, highest 0.753
+Should not answer (4): lowest best score 0.132, highest 0.148
+Space between them: 0.152 (highest should-not 0.148, lowest should 0.300)
+Talk's verdict agrees with the set on 23 of 23 questions
